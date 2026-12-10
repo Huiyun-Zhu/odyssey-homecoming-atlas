@@ -1,0 +1,633 @@
+import { A, G, L, S, T, type Hero, type LatLng, type RouteStop } from "./types";
+import { AEGEAN_SOUTH, malea, messinaStrait, tenedos, troy } from "./shared";
+
+const ITHAKI: LatLng = [38.435, 20.64];
+
+const opening: RouteStop[] = [
+  { stage: "troy", candidate: "hisarlik" },
+  { stage: "tenedos", candidate: "bozcaada" },
+  { stage: "ismarus", candidate: "agios-georgios", via: [[40.05, 25.55], [40.5, 25.3]] },
+  { stage: "malea", candidate: "malea", via: [[40.5, 25.0], ...AEGEAN_SOUTH] },
+  { stage: "lotus", candidate: "djerba", via: [[36.1, 23.0]] },
+];
+
+const wolfMiddle: RouteStop[] = [
+  { stage: "cyclopes", candidate: "kerkennah", via: [[33.75, 11.15], [34.0, 11.25]] },
+  { stage: "aeolia", candidate: "malta" },
+  { stage: "telepylus", candidate: "motya", via: [[37.5, 12.45], [37.8, 12.4]] },
+  { stage: "aeaea", candidate: "ustica", via: [[38.05, 12.35], [38.25, 12.65]] },
+  { stage: "nekyia", candidate: "himera" },
+  { stage: "aeaea", candidate: "ustica" },
+  { stage: "sirens", candidate: "peloro", via: [[38.4, 15.0]] },
+  { stage: "scylla", candidate: "messina-strait" },
+  { stage: "thrinacia", candidate: "messina" },
+];
+
+export const odysseus: Hero = {
+  id: "odysseus",
+  name: "Odysseus",
+  epithet: "Ten years to Ithaca",
+  summary:
+    "The voyage from Troy to Ithaca takes ten years, most of them spent ashore. Odysseus sets out with twelve ships, loses eleven in a single harbour, and comes home asleep aboard a Phaeacian ship. A bay where twelve crews can land poses a different geographical question from an island a lone survivor reaches on wreckage.",
+  note:
+    "M. L. West reconstructs an earlier, three-year homecoming routed through Crete and the eastern Mediterranean, with the seven years on Ogygia added later. His map shows story order, not positions, so it is described here but not drawn.",
+  stages: [
+    {
+      id: "troy",
+      name: "Troy",
+      summary: "Odysseus's own account begins with his departure from Ilios, another name for Troy.",
+      passages: [
+        { text: "From Ilios the wind bore me and brought me to the Cicones, to Ismarus. There I sacked the city and slew the men", cite: "Odyssey 9.39–41, trans. A. T. Murray" },
+      ],
+      candidates: [troy()],
+    },
+    {
+      id: "tenedos",
+      name: "Tenedos",
+      summary: "Odysseus sails with Nestor as far as Tenedos. A second quarrel divides the men, and he turns back to rejoin Agamemnon at Troy.",
+      passages: [
+        { text: "But when we came to Tenedos, we offered sacrifice to the gods, being eager to reach our homes … Then some turned back their curved ships and departed, even the lord Odysseus", cite: "Nestor, Odyssey 3.159–164, trans. Murray" },
+      ],
+      candidates: [tenedos()],
+    },
+    {
+      id: "ismarus",
+      name: "Ismarus, city of the Cicones",
+      summary: "The wind takes Odysseus to Ismarus on the Thracian coast. After the raid the Cicones drive the crews back to their ships.",
+      passages: [
+        { text: "From Ilios the wind bore me and brought me to the Cicones, to Ismarus. There I sacked the city and slew the men", cite: "Odyssey 9.39–41, trans. Murray" },
+      ],
+      candidates: [
+        {
+          id: "agios-georgios",
+          label: "Agios Georgios",
+          modern: "Fortified hill east of ancient Maroneia, Thrace",
+          coords: [40.87, 25.56],
+          kind: "conjectural",
+          proposer: "Louisa Loukopoulou",
+          evidence: [
+            T("Strabo writes that Ismara “is near Maroneia” (Geography 7, fr. 43)."),
+            A("Late Bronze Age pottery attests occupation on the hill, and two walls run towards a small bay below."),
+          ],
+          limits: "Proposed dates for the earliest walls range from the 13th–12th to the 9th–8th centuries BCE. Pleiades lists Ismarus without coordinates.",
+        },
+        {
+          id: "kremastos",
+          label: "Kremastos (Asar Tepe)",
+          modern: "Near Ergani, Thrace",
+          coords: [40.93, 25.47],
+          kind: "conjectural",
+          proposer: "Michalis Tiverios",
+          evidence: [
+            S("Tiverios identifies Agios Georgios with early Maroneia itself and places neighbouring Ismarus here."),
+            A("A fortified settlement dates to the end of the Bronze Age."),
+          ],
+          limits: "The identification depends on where Maroneia stood at the time, which Strabo's clue does not settle.",
+        },
+      ],
+    },
+    {
+      id: "malea",
+      name: "Cape Malea",
+      summary: "Here the voyage turns away from Ithaca. The north wind carries the ships south past Cythera as they try to turn west around the cape.",
+      passages: [
+        { text: "And now all unscathed should I have reached my native land, but the wave and the current and the North Wind beat me back as I was rounding Malea, and drove me from my course past Cythera. Thence for nine days' space I was borne by direful winds over the teeming deep; but on the tenth we set foot on the land of the Lotus-eaters, who eat a flowery food.", cite: "Odyssey 9.79–84, trans. Murray" },
+      ],
+      candidates: [malea()],
+    },
+    {
+      id: "lotus",
+      name: "Land of the Lotus-eaters",
+      summary: "The men draw water and eat beside their ships. Scouts who taste the lotus want to stay, and Odysseus drags them back aboard. Homer says “land”, leaving room for island and mainland settings.",
+      passages: [
+        { text: "Thence for nine days' space I was borne by direful winds over the teeming deep; but on the tenth we set foot on the land of the Lotus-eaters, who eat a flowery food. There we went on shore and drew water, and straightway my comrades took their meal by the swift ships.", cite: "Odyssey 9.82–86, trans. Murray" },
+      ],
+      candidates: [
+        {
+          id: "djerba",
+          label: "Meninx (Djerba)",
+          modern: "Djerba, Tunisia",
+          coords: [33.68, 10.92],
+          kind: "conjectural",
+          proposer: "Strabo; followed by Bérard and Wolf",
+          evidence: [
+            L("Strabo says visitors to Meninx could see “both an altar of Odysseus and the fruit itself”."),
+            A("Excavations at the town of Meninx trace settlement to the fourth century BCE."),
+            G("About 625 nautical miles from Cape Malea. Nine days at sea require 2.9 knots around the clock, or 5.8 knots at twelve hours a day; Kyrenia II made three to four knots in a favourable breeze."),
+          ],
+          limits: "The altar records an ancient association with Odysseus, centuries after the poem. A drifting hull would also need a persistent westward push after the initial drive south.",
+        },
+        {
+          id: "zarzis",
+          label: "Zarzis headland",
+          modern: "Zarzis, Tunisian mainland",
+          coords: [33.5, 11.11],
+          kind: "conjectural",
+          proposer: "Herodotus; read alongside Strabo by Bérard",
+          evidence: [
+            T("Herodotus places the Lotophagoi on a headland in the territory of the Gindanes and describes a fruit, sweet like a date, from which they “make for themselves wine”."),
+            T("Polybius likewise describes how people in the region processed lotus fruit."),
+            G("Bérard draws attention to the rocks and shoals between Djerba and the mainland: for a sailor, island and headlands belong to one coastal landscape."),
+          ],
+          limits: "Herodotus names a people and a headland, not a harbour. The sources give the scouts' meal a regional setting rather than a landing place.",
+        },
+        {
+          id: "el-jorf",
+          label: "El Jorf headland",
+          modern: "El Jorf, opposite Djerba",
+          coords: [33.7, 10.73],
+          kind: "conjectural",
+          proposer: "Bérard (comparison with Herodotus's headland)",
+          evidence: [G("The headland faces Meninx across shallow water; Bérard compares it with Zarzis when reading Herodotus's headland alongside Strabo's island.")],
+          limits: "A comparison point within Bérard's argument, not a separate ancient identification.",
+        },
+      ],
+    },
+    {
+      id: "cyclopes",
+      name: "Goat Island and the Cyclopes' shore",
+      summary: "Twelve ships land together on a wooded island with fresh water and goats. The crews can hear voices and livestock across the water; Odysseus takes one ship across to the cave of Polyphemus. The distance between the two shores matters as much as the island's harbour.",
+      passages: [
+        { text: "Now there is a level isle that stretches aslant outside the harbor, neither close to the shore of the land of the Cyclopes, nor yet far off, a wooded isle. Therein live wild goats innumerable, for the tread of men scares them not away, nor are hunters wont to come thither, men who endure toils in the woodland as they course over the peaks of the mountains.", cite: "Odyssey 9.116–120, trans. Murray" },
+      ],
+      candidates: [
+        {
+          id: "nisida",
+          label: "Nisida and Posillipo",
+          modern: "Bay of Naples, Italy",
+          coords: [40.795, 14.163],
+          kind: "conjectural",
+          proposer: "Victor Bérard",
+          evidence: [
+            G("Nisida is paired with a cave on the Posillipo coast about a kilometre away; the short crossing accords with hearing livestock across the water."),
+            G("Its sheltered basin, Porto Pavone, leads Bérard to say Nisida “corresponds in every respect to the description in the Odyssey”."),
+            A("Mattei and colleagues document Roman harbour structures and later changes in relative sea level at Nisida."),
+          ],
+          limits: "The only proposal that identifies both sides of the crossing. Nisida's volcanic slopes rise steeply where Homer describes level fields.",
+        },
+        {
+          id: "etna",
+          label: "Slopes of Etna",
+          modern: "Eastern Sicily",
+          coords: [37.56, 15.17],
+          kind: "conjectural",
+          proposer: "Euripides, Cyclops (5th c. BCE)",
+          evidence: [
+            T("Silenus tells Odysseus: “This is mount Aetna, the highest point in Sicily.”"),
+            L("Thucydides records that Cyclopes and Laestrygonians were said to be among Sicily's earliest inhabitants."),
+          ],
+          limits: "A dramatic setting from the classical period. It names the Cyclopes' shore but offers no goat island.",
+        },
+        {
+          id: "kerkennah",
+          label: "Kerkennah Islands",
+          modern: "Off Sfax, Tunisia",
+          coords: [34.71, 11.17],
+          kind: "conjectural",
+          proposer: "Armin Wolf",
+          evidence: [S("Wolf keeps the crew off Tunisia after Djerba, placing the fleet at the Kerkennah Islands and the Cyclopes on the facing mainland.")],
+          limits: "Known here through Kirschbaum's review of Wolf; the placement follows from the order of his route rather than from independent local evidence.",
+        },
+      ],
+    },
+    {
+      id: "aeolia",
+      name: "Aeolia, island of the winds",
+      summary: "Aeolus hosts the fleet for a month and sends it home on the west wind. Nine days later Ithaca is in sight; the crew opens the bag of winds and is driven back. The homeward passage places the host west of Ithaca.",
+      passages: [
+        { text: "Then to the Aeolian isle we came, where dwelt Aeolus, son of Hippotas, dear to the immortal gods, in a floating island, and all around it is a wall of unbreakable bronze, and the cliff runs up sheer.", cite: "Odyssey 10.1–4, trans. Murray" },
+      ],
+      candidates: [
+        {
+          id: "stromboli",
+          label: "Strongyle (Stromboli)",
+          modern: "Aeolian Islands, Italy",
+          coords: [38.79, 15.21],
+          kind: "conjectural",
+          proposer: "Strabo; Bérard",
+          evidence: [
+            L("Strabo describes the volcanic glow of Strongyle and adds: “this is where Aeolus lived, it is said.”"),
+            G("Bérard compares the floating island and bronze wall with floating pumice and sheer, lustrous lava."),
+            A("At San Vincenzo, Bronze Age households obtained obsidian from Lipari."),
+          ],
+          limits: "The latest known Bronze Age finds at the village predate 1200 BCE, the conventional setting of the story.",
+        },
+        {
+          id: "lipari",
+          label: "Lipara (Lipari)",
+          modern: "Aeolian Islands, Italy",
+          coords: [38.47, 14.95],
+          kind: "conjectural",
+          proposer: "Diodorus Siculus",
+          evidence: [
+            L("Diodorus: “This is the Aeolus to whom, the myth relates, Odysseus came in the course of his wanderings.”"),
+            A("Di Renzoni and colleagues place an occupied village on the acropolis in the twelfth to tenth centuries BCE."),
+          ],
+          limits: "Of the two volcanic islands, Lipari has the better-dated evidence for a community that could provision visitors around the time of the story.",
+        },
+        {
+          id: "malta",
+          label: "Malta",
+          modern: "Malta",
+          coords: [35.9, 14.45],
+          kind: "conjectural",
+          proposer: "Armin Wolf",
+          evidence: [S("Wolf places Aeolia south of Sicily, on the leg between the Tunisian coast and western Sicily.")],
+          limits: "Follows the sequence of Wolf's route. Like the volcanic islands, it lies west of Ithaca, which is all the homeward passage requires.",
+        },
+      ],
+    },
+    {
+      id: "telepylus",
+      name: "Telepylus of the Laestrygonians",
+      summary: "Eleven captains moor together behind a narrow entrance and are trapped when the inhabitants hurl rocks from the cliffs. Odysseus has tied up outside, cuts his cable and escapes.",
+      passages: [
+        { text: "When we had come thither into the goodly harbor, about which on both sides a sheer cliff runs continuously, and projecting headlands opposite to one another stretch out at the mouth, and the entrance is narrow, then all the rest steered their curved ships in, and the ships were moored within the hollow harbor close together; … But I alone moored my black ship outside, there on the border of the land, making the cables fast to the rock.", cite: "Odyssey 10.87–96, trans. Murray" },
+      ],
+      candidates: [
+        {
+          id: "porto-pozzo",
+          label: "Porto Pozzo",
+          modern: "Northern Sardinia",
+          coords: [41.19, 9.28],
+          kind: "conjectural",
+          proposer: "Victor Bérard",
+          evidence: [
+            G("Sailing directions quoted by Bérard: “The entrance is less than two cables wide. But the arm of the sea widens a little on the inside.”"),
+            A("Excavations at Lu Brandali uncovered huts of the Bronze Age Nuragic culture on this part of the coast."),
+          ],
+          limits: "The harbour shape fits; the same guide warns of shoals on the approach. The mapped point is approximate.",
+        },
+        {
+          id: "leontini",
+          label: "Leontini",
+          modern: "Lentini, eastern Sicily",
+          coords: [37.285, 15.0],
+          kind: "conjectural",
+          proposer: "Strabo (Sicilian tradition)",
+          evidence: [
+            L("Thucydides records that Cyclopes and Laestrygonians were said to be Sicily's earliest inhabitants."),
+            L("Strabo places these “inhospitable peoples” around Mount Etna and Leontini."),
+          ],
+          limits: "The tradition begins with the people, not the harbour. Leontini lies inland.",
+        },
+        {
+          id: "motya",
+          label: "Motya",
+          modern: "Mozia, western Sicily",
+          coords: [37.868, 12.468],
+          kind: "conjectural",
+          proposer: "Armin Wolf",
+          evidence: [G("An island in a sheltered lagoon on Sicily's western coast, approached from Malta on Wolf's route.")],
+          limits: "Chosen within the logic of Wolf's sequence; reported here from Kirschbaum's review.",
+        },
+        {
+          id: "balaclava",
+          label: "Symbolon Limen (Balaclava)",
+          modern: "Balaklava Bay, Crimea",
+          coords: [44.5, 33.6],
+          kind: "conjectural",
+          proposer: "M. L. West",
+          evidence: [
+            T("Strabo (7.4.2) describes how the Tauri attacked ships that entered this narrow harbour for shelter."),
+            S("West suggests accounts from Black Sea sailors could have supplied the poet with the idea of a refuge that becomes a trap."),
+          ],
+          limits: "A possible source of the story, not a stop on a reconstructed route.",
+        },
+      ],
+    },
+    {
+      id: "aeaea",
+      name: "Aeaea, island of Circe",
+      summary: "With one crew left, Odysseus sees water on every side from a high point and smoke rising from the wooded interior. The crew stays a full year.",
+      passages: [
+        { text: "For I climbed to a rugged point of outlook, and beheld the island, about which is set as a crown the boundless deep. The isle itself lies low, and in the midst of it my eyes saw smoke through the thick brush and the wood.", cite: "Odyssey 10.194–197, trans. Murray" },
+      ],
+      candidates: [
+        {
+          id: "circeo",
+          label: "Monte Circeo",
+          modern: "Lazio, Italy",
+          coords: [41.235, 13.05],
+          kind: "conjectural",
+          proposer: "Strabo; Victor Bérard",
+          evidence: [
+            G("Bérard's sailing directions say the promontory “has the appearance of an island when seen from a distance”; Strabo describes marshes around its base."),
+            A("Excavations at nearby Caprolace add evidence of Bronze Age cooking and food production along the lagoon coast."),
+          ],
+          limits: "Bérard's sailor sees an island from the sea, whereas Odysseus looks out from the island itself.",
+        },
+        {
+          id: "ustica",
+          label: "Ustica",
+          modern: "North of Sicily",
+          coords: [38.71, 13.19],
+          kind: "conjectural",
+          proposer: "Armin Wolf",
+          evidence: [
+            G("An observer on high ground can see open water on all sides."),
+            A("Faraglioni, a Middle Bronze Age village, shows settlement on the island."),
+            S("An Italian commentary on Wolf suggests Odysseus “probably … spent the winter there”, comparing the shelter of the Grotta delle Barche."),
+          ],
+          limits: "The island has little natural drinking water; inhabitants have relied on collected rainwater and small cave reserves.",
+        },
+      ],
+    },
+    {
+      id: "nekyia",
+      name: "The Cimmerians' shore",
+      summary: "Circe sends Odysseus to consult the dead seer Tiresias. After a day under sail the crew reaches the Cimmerians beside Oceanus, then sails back to Aeaea to bury Elpenor.",
+      passages: [
+        { text: "She came to deep-flowing Oceanus, that bounds the Earth, where is the land and city of the Cimmerians, wrapped in mist and cloud. Never does the bright sun look down on them with his rays", cite: "Odyssey 11.13–17, trans. Murray" },
+      ],
+      candidates: [
+        {
+          id: "avernus",
+          label: "Lake Avernus",
+          modern: "Near Cumae, Campania",
+          coords: [40.838, 14.075],
+          kind: "conjectural",
+          proposer: "Strabo; Victor Bérard",
+          evidence: [L("Strabo reports a belief that “here formerly was an oracle of the dead” and links the lake with Odysseus's visit.")],
+          limits: "An ancient interpretation of the episode; an oracle tradition, not a trace of the voyage.",
+        },
+        {
+          id: "himera",
+          label: "Himera",
+          modern: "North coast of Sicily",
+          coords: [37.972, 13.824],
+          kind: "conjectural",
+          proposer: "Armin Wolf",
+          evidence: [
+            L("Kirschbaum on Wolf: “There was a cult of the gods of the underworld there, and it was customary to ask for sailing directions in a sanctuary.”"),
+            G("Wolf points to the nearby ravine called Fosso d'Inferno and to names he associates with the Cimmerians."),
+            G("A crew sailing south from Ustica could land, seek guidance and return, matching the out-and-back voyage."),
+          ],
+          limits: "Rests on place names and a later cult; reported from the published review of Wolf's book.",
+        },
+      ],
+    },
+    {
+      id: "sirens",
+      name: "The Sirens",
+      summary: "As the wind drops, the men stow the sail and row. Odysseus listens lashed to the mast while his companions row on with wax in their ears.",
+      passages: [
+        { text: "Meanwhile the well-built ship speedily came to the isle of the two Sirens, for a fair and gentle wind bore her on. Then presently the wind ceased and there was a windless calm, and a god lulled the waves to sleep.", cite: "Odyssey 12.166–169, trans. Murray" },
+      ],
+      candidates: [
+        {
+          id: "li-galli",
+          label: "Sirenussae (Li Galli)",
+          modern: "Off the Sorrentine Peninsula",
+          coords: [40.58, 14.43],
+          kind: "conjectural",
+          proposer: "Strabo (one of two traditions); on Bérard's route",
+          evidence: [
+            L("Strabo: “one places them at Pelorus, and the other at Sirenussae.”"),
+            G("ERA5 2015–2024 near Li Galli: mean wind 4.32 m/s at 10 m; 20.7% of hours below 2 m/s."),
+          ],
+          limits: "The wind comparison uses modern hourly data and counts light breezes; it shows calms are common, not where the poet set them.",
+        },
+        {
+          id: "peloro",
+          label: "Cape Pelorus",
+          modern: "Capo Peloro, Sicily",
+          coords: [38.266, 15.652],
+          kind: "conjectural",
+          proposer: "Strabo (one of two traditions); on Wolf's route",
+          evidence: [
+            L("Strabo: “one places them at Pelorus, and the other at Sirenussae.”"),
+            G("ERA5 2015–2024 near Cape Peloro: mean wind 3.59 m/s at 10 m; 27.1% of hours below 2 m/s, more often than near Li Galli."),
+          ],
+          limits: "Light winds were more frequent here in the modern record; that is a seasonal analogy, not ancient evidence.",
+        },
+      ],
+    },
+    {
+      id: "scylla",
+      name: "Scylla and Charybdis",
+      summary: "On one side of the passage Charybdis draws water down. From the cliffs opposite, Scylla seizes six men from the ship.",
+      passages: [],
+      candidates: [messinaStrait()],
+    },
+    {
+      id: "thrinacia",
+      name: "Thrinacia, island of the Sun",
+      summary: "Adverse winds keep the crew in harbour for a month. They slaughter the cattle they had sworn to spare; their last ship breaks up and Odysseus drifts back past Charybdis.",
+      passages: [
+        { text: "we moored our well-built ship in the hollow harbor near a spring of sweet water, and my comrades went forth from the ship and skilfully made ready their supper.", cite: "Odyssey 12.305–307, trans. Murray" },
+      ],
+      candidates: [
+        {
+          id: "messina",
+          label: "Messina harbour",
+          modern: "Messina, Sicily",
+          coords: [38.193, 15.56],
+          kind: "conjectural",
+          proposer: "Bérard and Wolf",
+          evidence: [
+            G("Bérard compares the “hollow harbor” with the curved sandy spit that encloses the harbour: “This harbour is Messina.” He cites a fountain in later sailing directions for the fresh water."),
+            G("Wolf emphasises the spit's resemblance to a trident and places the wreck farther south, so Odysseus drifts back towards the strait."),
+          ],
+          limits: "Both proposals follow from the order of events, which keeps the cattle shore close to the strait.",
+        },
+      ],
+    },
+    {
+      id: "ogygia",
+      name: "Ogygia, island of Calypso",
+      summary: "Odysseus clings to wreckage for nine days and reaches Ogygia on the tenth night. He stays seven years, with neither ship nor companions, then builds a raft in four days. This is where reconstructed voyages differ most.",
+      passages: [
+        { text: "And fountains four in a row were flowing with bright water hard by one another, turned one this way, one that. And round about soft meadows of violets and parsley were blooming.", cite: "Odyssey 5.70–73, trans. Murray" },
+        { text: "There for seven years' space I remained continually, and ever with my tears would I wet the immortal raiment which Calypso gave me.", cite: "Odysseus to Arete, Odyssey 7.259–260, trans. Murray" },
+      ],
+      candidates: [
+        {
+          id: "perejil",
+          label: "Perejil",
+          modern: "Islet off Morocco, Strait of Gibraltar",
+          coords: [35.914, -5.419],
+          kind: "conjectural",
+          proposer: "Victor Bérard",
+          evidence: [
+            G("Bérard draws together the islet's cave, its birdlife and the association of its name with parsley."),
+            S("“If Perejil has no springs, the neighbouring coast has plenty.”"),
+            G("1,017 nautical miles from Messina: a mean net speed of 4.24–4.71 knots for nine to ten days."),
+          ],
+          limits: "Requires more than four knots westward on drifting wreckage, against the eastward surface flow from Gibraltar. The mapped point is approximate.",
+        },
+        {
+          id: "pantelleria",
+          label: "Pantelleria",
+          modern: "Between Sicily and Tunisia",
+          coords: [36.79, 11.99],
+          kind: "conjectural",
+          proposer: "Samuel Butler",
+          evidence: [
+            S("Reading Calypso's star directions backwards from Trapani: “We are, therefore, compelled to look for some other island, which shall be more solitary and more S.S.W. of Trapani.”"),
+            A("The settlement of Mursia preserves hearths, storage bins, mortars and querns, and imported materials."),
+            G("196 nautical miles from Messina: 0.82–0.91 knots for nine to ten days."),
+          ],
+          limits: "Depends on Butler's Scheria at Trapani. Mursia's main Bronze Age phases predate about 1200 BCE, and Butler allows the poet to have lengthened the passage.",
+        },
+        {
+          id: "lipari-ogygia",
+          label: "Lipari or Panarea",
+          modern: "Aeolian Islands, Italy",
+          coords: [38.55, 15.0],
+          kind: "conjectural",
+          proposer: "Armin Wolf",
+          evidence: [
+            G("About 36 nautical miles from Messina each: 0.15–0.17 knots for nine to ten days."),
+            A("Lipari's hilltop village was occupied in the twelfth to tenth centuries BCE; Milazzese on Panarea dates earlier, to about 1500–1300 BCE."),
+          ],
+          limits: "Wolf's own time calculation favours “a direct passage from the shipwreck to the Phaeacians”, which drops Ogygia from the map altogether.",
+        },
+      ],
+    },
+    {
+      id: "scheria",
+      name: "Scheria, land of the Phaeacians",
+      summary: "After seventeen days under sail, keeping the Bear on his left, Odysseus sights the mountains of Scheria, is wrecked and swims ashore by a river. Nausicaa describes a walled city with a harbour on either side.",
+      passages: [
+        { text: "But when we are about to enter the city, around which runs a lofty wall,—a fair harbor lies on either side of the city and the entrance is narrow, and curved ships are drawn up along the road, for they all have stations for their ships, each man one for himself.", cite: "Nausicaa, Odyssey 6.262–265, trans. Murray" },
+      ],
+      candidates: [
+        {
+          id: "corfu",
+          label: "Corcyra (Corfu)",
+          modern: "Corfu, Greece",
+          coords: [39.605, 19.92],
+          kind: "conjectural",
+          proposer: "Thucydides (Corcyrean claim); Victor Bérard",
+          evidence: [
+            L("Thucydides records the islanders' claim to the Phaeacians' seafaring heritage, so the association dates at least to the fifth century BCE."),
+            A("Sediment cores (Finkler et al.) reveal two harbour basins on opposite sides of ancient Corcyra, the Alkinoos and Hyllaikos harbours, with early fifth-century shipsheds."),
+            G("About 1,216 nautical miles from Perejil: roughly three knots for seventeen days."),
+          ],
+          limits: "The harbour layout recalls Nausicaa's directions, but the dated harbour works are centuries later than the setting of the story.",
+        },
+        {
+          id: "trapani",
+          label: "Trapani",
+          modern: "Western Sicily",
+          coords: [38.017, 12.51],
+          kind: "conjectural",
+          proposer: "Samuel Butler",
+          evidence: [S("“Ithaca and Scheria are, both of them, Trapani.” The poet drew on one familiar landscape to create two places.")],
+          limits: "Requires accepting a short voyage from Pantelleria despite the seventeen days at sea in Homer.",
+        },
+        {
+          id: "calabria",
+          label: "Calabrian isthmus",
+          modern: "Between the gulfs of Sant'Eufemia and Squillace",
+          coords: [38.92, 16.22],
+          kind: "conjectural",
+          proposer: "Armin Wolf",
+          evidence: [
+            G("Odysseus lands on the Tyrrhenian shore, crosses the narrow isthmus and embarks on the Ionian side."),
+            S("Wolf: “How could Odysseus first be driven back beyond the strait and then be brought home by the Phaeacians without passing through the strait a third time?”"),
+          ],
+          limits: "Solves a sequencing problem in the text. Mountains and embarkation are given different coastlines; the mapped landing is schematic.",
+        },
+      ],
+    },
+    {
+      id: "ithaca",
+      name: "Ithaca",
+      summary: "The Phaeacians set the sleeping Odysseus ashore in the harbour of Phorcys. Odysseus places his island “furthest toward the gloom”, a detail that has led scholars to look on opposite sides of Kefalonia.",
+      passages: [
+        { text: "But I dwell in clear-seen Ithaca, wherein is a mountain, Neriton, covered with waving forests, conspicuous from afar; and round it lie many isles hard by one another, Dulichium, and Same, and wooded Zacynthus. Ithaca itself lies close in to the mainland the furthest toward the gloom, but the others lie apart toward the Dawn and the sun", cite: "Odyssey 9.21–26, trans. Murray" },
+        { text: "There is in the land of Ithaca a certain harbor of Phorcys, the old man of the sea, and at its mouth two projecting headlands sheer to seaward, but sloping down on the side toward the harbor.", cite: "Odyssey 13.96–98, trans. Murray" },
+      ],
+      candidates: [
+        {
+          id: "ithaki",
+          label: "Ithaki (Polis Bay)",
+          modern: "Ithaki, Ionian Islands",
+          coords: ITHAKI,
+          kind: "named",
+          proposer: "Traditional identification; used for the route maps",
+          evidence: [
+            G("The island bears the ancient name. At Polis Bay two headlands enclose the anchorage much as Homer describes."),
+            A("At Tris Langadas above the bay, Benton and Waterhouse recorded “the remains of three small curvilinear huts” and Late Helladic IIIA–IIIB pottery."),
+            A("Benton recovered a mask fragment bearing a dedication to Odysseus on the bay's northwestern shore."),
+          ],
+          limits: "The dedication is later than the poem. Morgan and Hayward reconstruct the shrine as open-air beneath a cliff, whereas Homer describes a cave of the Naiads.",
+        },
+        {
+          id: "paliki",
+          label: "Paliki",
+          modern: "Western Kefalonia",
+          coords: [38.25, 20.42],
+          kind: "conjectural",
+          proposer: "Odysseus Unbound; reading of Peter Green",
+          evidence: [
+            T("Green takes “toward the gloom” as sunset: “furthest to the west is where we must look for it.” Paliki occupies that position."),
+            G("For Paliki to have been an island, the sea would have had to cross the Thinia isthmus."),
+          ],
+          limits: "Cores and survey at Thinia recovered pre-Holocene marine fossils; the project reports that “it cannot be demonstrated that a marine channel existed in the Late Bronze Age or Roman times.”",
+        },
+      ],
+    },
+  ],
+  routes: [
+    {
+      id: "berard",
+      name: "Bérard: to the western Mediterranean",
+      proposer: "Victor Bérard (1903)",
+      description:
+        "Bérard reads Homer as a sailor might read coastal directions, looking for places where a geographical detail explains a decision aboard ship. The scale changes after the wreck at Messina: the two longest offshore legs meet at Perejil.",
+      metrics: [
+        { label: "Malea → Djerba", value: "≈ 625 nmi" },
+        { label: "Messina → Perejil", value: "1,017 nmi" },
+        { label: "Perejil → Corfu", value: "≈ 1,216 nmi" },
+      ],
+      stops: [
+        ...opening,
+        { stage: "cyclopes", candidate: "nisida", via: [[34.5, 11.6], [36.5, 11.7], [37.9, 12.15], [38.4, 12.6]] },
+        { stage: "aeolia", candidate: "stromboli", via: [[40.5, 14.1]] },
+        { stage: "telepylus", candidate: "porto-pozzo", via: [[41.4, 9.75], [41.33, 9.27]] },
+        { stage: "aeaea", candidate: "circeo", via: [[41.33, 9.27], [41.4, 9.75]] },
+        { stage: "nekyia", candidate: "avernus" },
+        { stage: "aeaea", candidate: "circeo" },
+        { stage: "sirens", candidate: "li-galli", via: [[40.6, 13.8], [40.48, 14.2]] },
+        { stage: "scylla", candidate: "messina-strait" },
+        { stage: "thrinacia", candidate: "messina" },
+        { stage: "ogygia", candidate: "perejil", via: [[38.32, 15.66], [38.45, 13.0], [38.3, 11.5], [37.55, 9.8], [37.2, 4.0], [36.4, -2.0]] },
+        { stage: "scheria", candidate: "corfu", via: [[36.4, -2.0], [37.2, 4.0], [37.55, 9.8], [37.3, 11.3], [36.3, 13.5], [36.4, 15.3], [39.3, 20.15]] },
+        { stage: "ithaca", candidate: "ithaki", via: [[39.3, 20.15], [38.9, 20.45], [38.55, 20.52]] },
+      ],
+    },
+    {
+      id: "wolf",
+      name: "Wolf: across the central Mediterranean",
+      proposer: "Armin Wolf (2009), via Kirschbaum's review",
+      description:
+        "Wolf follows the order in which places must be reached. The return to Aeaea makes the consultation of the dead an out-and-back trip between Ustica and Himera, and an overland crossing of Calabria avoids a third passage through the strait.",
+      metrics: [
+        { label: "Messina → Lipari / Panarea", value: "≈ 36 nmi" },
+      ],
+      stops: [
+        ...opening,
+        ...wolfMiddle,
+        { stage: "ogygia", candidate: "lipari-ogygia", via: [[38.32, 15.66], [38.42, 15.25]] },
+        { stage: "scheria", candidate: "calabria", overlandTo: [38.8, 16.55] },
+        { stage: "ithaca", candidate: "ithaki", via: [[38.52, 20.5]] },
+      ],
+    },
+    {
+      id: "wolf-direct",
+      name: "Wolf: direct passage, without Ogygia",
+      proposer: "Armin Wolf (travel-time variant)",
+      description:
+        "If travel time decides which stops appear on the map, Wolf's calculation favours “a direct passage from the shipwreck to the Phaeacians”. The itinerary drops Ogygia, the place to which Homer assigns seven years of the return.",
+      stops: [
+        ...opening,
+        ...wolfMiddle,
+        { stage: "scheria", candidate: "calabria", via: [[38.32, 15.66], [38.6, 15.72]], overlandTo: [38.8, 16.55] },
+        { stage: "ithaca", candidate: "ithaki", via: [[38.52, 20.5]] },
+      ],
+    },
+  ],
+};

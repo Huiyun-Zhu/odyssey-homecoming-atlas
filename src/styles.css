@@ -70,29 +70,41 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-sea: var(--sea);
+  --color-terracotta: var(--terracotta);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 0.375rem;
+  --background: oklch(0.972 0.012 85);
+  --foreground: oklch(0.25 0.03 250);
+  --card: oklch(0.99 0.008 85);
+  --card-foreground: oklch(0.25 0.03 250);
+  --popover: oklch(0.99 0.008 85);
+  --popover-foreground: oklch(0.25 0.03 250);
+  --primary: oklch(0.36 0.07 245);
+  --primary-foreground: oklch(0.98 0.01 85);
+  --secondary: oklch(0.93 0.02 85);
+  --secondary-foreground: oklch(0.3 0.04 250);
+  --muted: oklch(0.94 0.015 85);
+  --muted-foreground: oklch(0.47 0.03 250);
+  --accent: oklch(0.92 0.03 80);
+  --accent-foreground: oklch(0.28 0.04 250);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.87 0.025 85);
+  --input: oklch(0.87 0.025 85);
+  --ring: oklch(0.5 0.08 245);
+  --sea: oklch(0.36 0.07 245);
+  --terracotta: oklch(0.55 0.15 38);
+  --hero-odysseus: oklch(0.52 0.18 28);
+  --hero-agamemnon: oklch(0.48 0.15 305);
+  --hero-nestor: oklch(0.5 0.13 150);
+  --hero-diomedes: oklch(0.58 0.13 70);
+  --hero-menelaus: oklch(0.5 0.13 240);
+  --hero-ajax: oklch(0.52 0.18 350);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -154,3 +166,39 @@
     color: var(--color-foreground);
   }
 }
+
+h1, h2, h3 { font-family: var(--font-display); }
+body { font-family: var(--font-sans); }
+
+/* Hero colour scopes: any element with hero-<id> exposes --hc. */
+.hero-odysseus { --hc: var(--hero-odysseus); }
+.hero-agamemnon { --hc: var(--hero-agamemnon); }
+.hero-nestor { --hc: var(--hero-nestor); }
+.hero-diomedes { --hc: var(--hero-diomedes); }
+.hero-menelaus { --hc: var(--hero-menelaus); }
+.hero-ajax { --hc: var(--hero-ajax); }
+
+/* Map */
+.atlas-map { background: oklch(0.9 0.03 230); font-family: var(--font-sans); }
+.atlas-map .leaflet-tile-pane { filter: sepia(0.3) saturate(0.75) brightness(1.03); }
+.route-line { stroke: var(--hc); fill: none; }
+.route-line.is-overview { stroke-opacity: 0.85; cursor: pointer; }
+.pm-wrap { display: flex; align-items: center; justify-content: center; position: relative; }
+.pm {
+  display: flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 9999px;
+  font-size: 10px; font-weight: 700; line-height: 1;
+  border: 2px solid var(--hc); background: var(--hc); color: white;
+  box-shadow: 0 1px 3px oklch(0.2 0.03 250 / 0.35);
+}
+.pm-conjectural { background: oklch(0.99 0.008 85); color: var(--hc); }
+.pm-proxy { background: oklch(0.99 0.008 85); color: var(--hc); border-style: dashed; border-radius: 3px; }
+.pm.is-small { width: 10px; height: 10px; border-width: 2px; }
+.pm.is-context { width: 13px; height: 13px; opacity: 0.9; }
+.pm.is-active { outline: 3px solid color-mix(in oklab, var(--hc) 35%, transparent); outline-offset: 2px; transform: scale(1.2); }
+.pm-label {
+  position: absolute; left: calc(50% + 16px); top: 50%; transform: translateY(-50%);
+  white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--foreground);
+  background: oklch(0.99 0.008 85 / 0.92); border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px;
+}
+.leaflet-container a { color: var(--primary); }

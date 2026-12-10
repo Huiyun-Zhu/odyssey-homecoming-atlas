@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All atlas content (heroes, stages, candidates, routes, evidence) lives in `src/data/`; components never hard-code places. Why: the same dataset feeds the site and the report.
+- A stage is a narrative node; alternative locations are candidates under it; whole-voyage reconstructions are routes referencing stage/candidate ids. Why: keeps single-site studies separate from full routes.
+- Leaflet is imported only in `src/components/atlas/AtlasMap.tsx`, loaded with React.lazy inside ClientOnly. Why: Leaflet touches `window` and breaks SSR.
+- Map selection state (hero, route, stage, cand, compare) lives in URL search params on `/`. Why: views are shareable and screenshot-reproducible.
+- Hero colours are CSS tokens `--hero-<id>` exposed as `--hc` via the `hero-<id>` class. Why: map SVG and UI share one colour source.
