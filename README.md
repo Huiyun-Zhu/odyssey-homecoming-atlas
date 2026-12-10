@@ -1,32 +1,32 @@
 # Odyssey Homecoming Atlas
 
-这是整个项目的信息，我们写在了overleaf 链接 https://www.overleaf.com/project/68476146749967b7fd1d8c7f  主要是分析奥德赛，这7位英雄的返乡之路，我们目前需要建一个网站，特洛伊归航项目｜互动地图与报告需求
+The project information is documented in Overleaf: https://www.overleaf.com/project/68476146749967b7fd1d8c7f. The project primarily examines the Odyssey and the homeward journeys of seven heroes. We need a website for the Return from Troy project, with the following requirements for the interactive map and report.
 
-1. 网站要呈现什么？
+## 1. What should the website present?
 
-我们希望做一个可以点击和切换的互动地图，展示不同英雄从特洛伊归航的路线，以及同一段叙事在不同解释下会如何改变地图。用户既可以沿着某位英雄的航程看下去，也可以点开某个地点，查看它为什么会被标在这里。
+We want an interactive map that users can click through and switch between views. It should show the routes taken by different heroes returning from Troy, as well as how different interpretations of the same narrative episode change the map. Users should be able to follow a hero's voyage or click a location to see why it has been placed there.
 
-英雄名单需要先统一。项目说明点名了 6 位英雄，目前 Overleaf 报告加上 Philoctetes 后有 7 位。 网站最终收录哪些英雄，需要和报告采用同一份名单。
+The list of heroes needs to be agreed upon first. The project brief names six heroes, while the current Overleaf report includes seven after adding Philoctetes. The website and report must use the same final list of heroes.
 
-2. 地图怎么交互？
+## 2. How should the map work?
 
-顶部切换英雄，侧边栏切换假设。 选中英雄后，默认展示一条主路线。侧栏列出该英雄的其他路线方案和地点假设，用户可以按需切换。
+Users switch heroes at the top and hypotheses in the sidebar. Selecting a hero displays a default main route. The sidebar lists that hero's alternative route reconstructions and location hypotheses, which users can switch between as needed.
 
-主视图聚焦地中海，保留缩放和拖动。 如果一个假设把地点放到地中海之外，切换时自动调整地图视野。总览可以展示所有英雄的路线，进入单个英雄后则只显示相关地点，避免标记堆在一起。
+The main view focuses on the Mediterranean, with zooming and panning available. If a hypothesis places a location outside the Mediterranean, selecting it should automatically adjust the map view. An overview can display all heroes' routes, while a single-hero view shows only that hero's relevant locations to avoid overlapping markers.
 
-点开地点就能看证据。 信息卡先展示古典原文的相关段落及出处，再展示该地点的候选位置、提出者和依据，例如学术论文的引文、考古发现、地理条件或当地文化传统。也应说明证据能支持到哪一步。
+Clicking a location reveals its evidence. The information card first displays the relevant passage from the classical text and its citation, followed by candidate locations, their proponents, and supporting evidence, such as quotations from academic papers, archaeological findings, geographical conditions, or local cultural traditions. It should also explain the limits of what the evidence supports.
 
-同一站有多个候选地点时，用同一个叙事节点关联。 比如奥德修斯的一处停靠地被不同学者放在相距很远的岛屿，可以先点击这一站，再从侧栏切换候选位置，让地图跳到对应地点。也可以提供一个「比较候选地点」选项，同时显示几个点。
+Multiple candidate locations for the same stop should be linked to a single narrative node. For example, different scholars may place one of Odysseus's stops on widely separated islands. Users should be able to select that stop and switch between candidate locations in the sidebar, making the map move to the selected location. A "Compare candidates" option can also display several candidates simultaneously.
 
-完整路线与单点假设分开显示。 有些学者重建了整条航线，可以作为一套路线切换。有些研究只讨论某个地点，就把它挂在该站下面，显示为候选点。原文点名的地点、推测地点和推断航段，用不同的点型或线型标明。
+Whole-route reconstructions should be displayed separately from single-location hypotheses. Some scholars reconstruct an entire voyage, which can be offered as a selectable route. Studies that discuss only one location should appear as candidates under the relevant stop. Locations explicitly named in the text, conjectural locations, and inferred voyage segments should use distinct marker or line styles.
 
-3. 网站和报告怎么分工？
+## 3. How should the website and report divide the work?
 
-核心工作是 Mapping。 先整理各英雄的地点、坐标、原文、假设和证据，再用同一份资料同时推进网站和报告。网站负责让用户探索和比较，报告负责解释我们如何选点、构建路线、比较距离与航行时间，以及结论有哪些限制。网站完成后，可以选几张关键交互截图放进报告。
+Mapping is the core task. First, organize each hero's locations, coordinates, textual passages, hypotheses, and evidence. Then use the same dataset to develop both the website and the report. The website enables exploration and comparison; the report explains how locations were selected, routes constructed, distances and sailing times compared, and what limitations apply to the conclusions. Once the website is complete, selected screenshots of key interactions can be included in the report.
 
-代码和地图数据统一放在 GitHub。报告在 Overleaf 协作，可以先发一份章节模板，让大家按同一结构写：
+Code and map data should be kept together on GitHub. The report is written collaboratively in Overleaf. A chapter template can be shared so that everyone follows the same structure:
 
-原文与归航概况 → 已知地点 → 候选位置与证据 → 路线和距离比较 → 结论与局限。
+Text and homecoming overview → Known locations → Candidate locations and evidence → Route and distance comparison → Conclusions and limitations.
 
 This project was built with [Lovable](https://lovable.dev).
 
