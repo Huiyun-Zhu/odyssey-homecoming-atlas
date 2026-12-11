@@ -1,7 +1,7 @@
 /** OSM water and maritime-boundary colours, before the atlas CSS filter. */
 const WATER = [170, 211, 223] as const;
 
-/** Clear connected blue/purple offshore ink without touching warm land pixels. */
+/** Clear connected blue, grey-purple and grey-green offshore ink without touching warm land pixels. */
 export function cleanOceanPixels(pixels: Uint8ClampedArray, width: number, height: number) {
   const count = width * height;
   const visited = new Uint8Array(count);
@@ -13,8 +13,16 @@ export function cleanOceanPixels(pixels: Uint8ClampedArray, width: number, heigh
     const r = pixels[offset] ?? 0;
     const g = pixels[offset + 1] ?? 0;
     const b = pixels[offset + 2] ?? 0;
-    return r >= 150 && r <= 225 && g >= 150 && g <= 240 && b >= 180 && b <= 245
-      && b - r >= 20 && b >= g;
+    return (
+      r >= 70 &&
+      r <= 235 &&
+      g >= 70 &&
+      g <= 250 &&
+      b >= 100 &&
+      b - r >= 8 &&
+      g - r >= -35 &&
+      b >= g - 50
+    );
   };
   // Only connected pixels reachable from actual water are eligible for cleaning.
   for (let index = 0; index < count; index++) {
