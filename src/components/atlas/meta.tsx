@@ -5,7 +5,7 @@ export const KIND_LABEL: Record<PlaceKind, string> = {
   named: "Named in the text",
   conjectural: "Conjectural location",
   proxy: "Modelling proxy",
-  unlocated: "Not located",
+  unlocated: "No map point",
 };
 
 export const EVIDENCE_LABEL: Record<EvidenceType, string> = {

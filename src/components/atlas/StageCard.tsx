@@ -41,6 +41,7 @@ export function StageCard({ hero, stage, route, active, routeCandidateId, compar
           <h3 className="mb-2 font-sans text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">In the text</h3>
           {stage.passages.map((p) => (
             <figure key={p.cite} className="mb-3 border-l-2 border-(--hc) pl-3">
+              {p.note && <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{p.note}</p>}
               <blockquote className="font-display text-[17px] italic leading-snug">“{p.text}”</blockquote>
               <figcaption className="mt-1 text-xs text-muted-foreground">{p.cite}</figcaption>
             </figure>

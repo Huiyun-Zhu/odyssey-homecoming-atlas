@@ -34,7 +34,7 @@ const sections: { title: string; body: string }[] = [
   },
   {
     title: "Gazetteers and coordinates",
-    body: "Places are identified with the Pleiades and ToposText gazetteers where records exist. Coordinates shown in the atlas are approximate working values and some points are explicit proxies, for example a town standing for an island area. A place without coordinates is kept as “not located”: that records uncertainty rather than a failed map.",
+    body: "Places are identified with the Pleiades and ToposText gazetteers where records exist. Coordinates shown in the atlas are approximate working values and some points are explicit proxies, for example a town standing for an island area. A place without coordinates is kept without a map point: that records uncertainty rather than a failed map. The same holds for regional readings, literary parallels and research notes, which appear as cards under their stop but carry no pin.",
   },
   {
     title: "Limits",
@@ -81,7 +81,7 @@ function Method() {
               Homer, Iliad and Odyssey, trans. A. T. Murray; Strabo, Geography; Thucydides; Herodotus; Pausanias; Pindar,
               Pythian 11; Pseudo-Apollodorus, Epitome; Victor Bérard, Les Phéniciens et l'Odyssée (1903); Armin Wolf,
               Homers Reise (2009), via M. Kirschbaum's review; M. L. West, “Odysseus re-routed”; Samuel Butler, The
-              Authoress of the Odyssey; Martin P. Nilsson; Richard Hope Simpson, Mycenaean Greece and Homeric Tradition;
+              Authoress of the Odyssey; W. Dörpfeld, Alt-Ithaka; Gregory Nagy, “A poetics of sisterly affect”; Velleius Paterculus; Aeschylus, Agamemnon; Martin P. Nilsson; Richard Hope Simpson, Mycenaean Greece and Homeric Tradition;
               Tartaron et al. on Kalamianos; Pylos Regional Archaeological Project. Full references are in the report
               bibliography. Base map © OpenStreetMap contributors.
             </p>

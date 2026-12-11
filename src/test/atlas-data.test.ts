@@ -22,6 +22,30 @@ describe("atlas data", () => {
     expect(segments.at(-1)!.style).toBe("overland"); // Romanou → palace
   });
 
+  it("keeps candidate ids and passage citations unique within each narrative stop, and pins only located kinds", () => {
+    for (const h of heroes) {
+      for (const st of h.stages) {
+        expect(st.candidates.length, `${h.id}/${st.id}`).toBeGreaterThan(0);
+        expect(new Set(st.candidates.map((c) => c.id)).size, `${h.id}/${st.id}`).toBe(st.candidates.length);
+        expect(new Set(st.passages.map((p) => p.cite)).size, `${h.id}/${st.id}`).toBe(st.passages.length);
+        for (const c of st.candidates) expect(c.coords === null, `${h.id}/${st.id}/${c.id}`).toBe(c.kind === "unlocated");
+      }
+    }
+  });
+
+  it("gives Odysseus's return to Aeaea its own stop that reuses the first arrival's candidates", () => {
+    const o = heroes.find((h) => h.id === "odysseus")!;
+    const first = o.stages.find((s) => s.id === "aeaea")!;
+    const second = o.stages.find((s) => s.id === "aeaea-return")!;
+    expect(second.candidates.map((c) => c.id)).toEqual(first.candidates.map((c) => c.id));
+    expect(second.passages[0]!.cite).not.toBe(first.passages[0]!.cite);
+    for (const r of o.routes) {
+      const order = r.stops.map((s) => s.stage);
+      expect(order.indexOf("aeaea-return")).toBe(order.indexOf("nekyia") + 1);
+      expect(order.filter((s) => s === "aeaea")).toHaveLength(1);
+    }
+  });
+
   it("draws no line to an unlocated place", () => {
     const ajax = heroes.find((h) => h.id === "ajax")!;
     const r = ajax.routes.find((x) => x.id === "unlocated")!;

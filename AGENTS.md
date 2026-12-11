@@ -36,3 +36,5 @@ use the editor.
 - Map selection state (hero, route, stage, cand, compare) lives in URL search params on `/`. Why: views are shareable and screenshot-reproducible.
 - Hero colours are CSS tokens `--hero-<id>` exposed as `--hc` via the `hero-<id>` class. Why: map SVG and UI share one colour source.
 - Clean offshore ink in OSM tile canvases with the pure `clean-ocean` helper; keep route overlays separate. Why: preserves original land detail without maritime outlines or changing voyage data.
+- Regional readings, literary parallels and research notes are candidates with `coords: null` and kind `unlocated`; traditions or events on no route are stages left out of every route (shown as related places). Why: they get a card without implying a pin or a leg.
+- A place visited twice is two stages sharing one candidate array; the map draws one marker per coordinate. Why: each visit has its own passage without duplicating location records.

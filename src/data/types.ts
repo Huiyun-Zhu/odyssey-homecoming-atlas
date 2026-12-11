@@ -1,6 +1,6 @@
 export type LatLng = [number, number];
 
-/** How a place is anchored: named in the text and securely identified, a scholar's conjecture, or a modelling proxy. */
+/** How a place is anchored: named in the text and securely identified, a scholar's conjecture, a modelling proxy, or unpinned (unlocated places, regional readings, literary parallels and research notes; coords null). */
 export type PlaceKind = "named" | "conjectural" | "proxy" | "unlocated";
 export type EvidenceType = "text" | "archaeology" | "geography" | "tradition" | "scholarship";
 export type LegStyle = "attested" | "inferred" | "overland";
@@ -25,6 +25,8 @@ export interface Candidate {
 export interface Passage {
   text: string;
   cite: string;
+  /** Short label shown above the quotation when it is not the hero's own Homeric narrative (related passage, later source, reading note). */
+  note?: string;
 }
 
 /** A narrative node: one stop in the story, with one or more candidate locations. */

@@ -88,13 +88,18 @@ function Index() {
     const shown = new Set<string>();
     const routePoints: LatLng[] = resolved.segments.flatMap((s) => s.coords);
 
+    // A place the route visits twice (two narrative nodes, one location) gets one marker: the first visit's, or the selected node's.
+    const markerAt = new Map<string, number>();
     for (const s of resolved.stops) {
       const key = `${s.stage.id}/${s.candidate.id}`;
       if (!s.candidate.coords || shown.has(key)) continue;
       shown.add(key);
       routePoints.push(s.candidate.coords);
       const isActive = stage?.id === s.stage.id && active?.id === s.candidate.id;
-      markers.push({
+      const at = markerAt.get(s.candidate.coords.join(","));
+      if (at !== undefined && stage?.id !== s.stage.id) continue;
+      if (at === undefined) markerAt.set(s.candidate.coords.join(","), markers.length);
+      const marker: MapMarker = {
         id: key,
         heroId: hero.id,
         stageId: s.stage.id,
@@ -105,7 +110,9 @@ function Index() {
         number: s.order,
         state: isActive ? "active" : "normal",
         showLabel: isActive || (compare && stage?.id === s.stage.id),
-      });
+      };
+      if (at === undefined) markers.push(marker);
+      else markers[at] = marker;
     }
 
     const usedStages = new Set(hero.routes.flatMap((r) => r.stops.map((s) => s.stage)));

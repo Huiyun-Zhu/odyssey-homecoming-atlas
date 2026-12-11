@@ -19,88 +19,111 @@ const nauplia = (): Candidate => ({
 const TO_ARGOLIC: LatLng[] = [[37.22, 23.5], [37.18, 23.1], [37.4, 22.92]];
 const SARONIC_IN: LatLng[] = [[37.66, 23.52], [37.675, 23.3]];
 
+const MURRAY = "trans. A. T. Murray (1919)";
+
 export const agamemnon: Hero = {
   id: "agamemnon",
   name: "Agamemnon",
   epithet: "Home by way of Cape Malea",
   summary:
-    "Agamemnon weeps and kisses the ground when he reaches home; a lookout alerts Aegisthus, who invites him to a feast and kills him. Proteus names Cape Malea, well south of a direct voyage to Mycenae. The position of the cape is what leads to different reconstructions of the final approach.",
+    "Agamemnon weeps and kisses the ground when he reaches home; a lookout alerts Aegisthus, who comes with chariot and horses, brings him to a feast and kills him. Proteus names Cape Malea, well south of a direct voyage to Mycenae. The position of the cape is what leads to different reconstructions of the final approach.",
+  note:
+    "The received Odyssey gives Troy, the approach to Malea, an unnamed shore once held by Thyestes, an arrival in native land and a banquet in Aegisthus's house. It leaves the sea track, the storm shore, the final harbour and the place of the murder unresolved. “The border of the land”, “native land” and “Aegisthus's house” are three distinct roles: the received account moves from one to the next, while Nilsson's textual repair makes the first two converge. Mycenae is named in other Homeric passages. Later traditions that give Agamemnon other stops are listed below as related places.",
   stages: [
     {
       id: "troy",
-      name: "Troy",
-      summary: "Agamemnon stays behind to sacrifice to Athena while Menelaus urges the Greeks to sail. The Catalogue of Ships places a hundred ships under his command.",
+      name: "Troy: the divided fleet",
+      summary: "After Troy falls, Menelaus urges the Greeks to sail home. Agamemnon wants them to stay and offer sacrifices to Athena. The army splits. Nestor sails with one group, while Agamemnon remains behind with the other. Proteus's account later resumes Agamemnon's journey near Cape Malea.",
       passages: [
-        { text: "And they that held Mycenae, the well-built citadel, and wealthy Corinth, and well-built Cleonae … of these was the son of Atreus, lord Agamemnon, captain, with an hundred ships.", cite: "Iliad 2.569–576, trans. A. T. Murray" },
+        { text: "Then in truth Menelaus bade all the Achaeans think of their return over the broad back of the sea, but in no wise did he please Agamemnon, for he was fain to hold back the host and to offer holy hecatombs, that he might appease the dread wrath of Athena,—fool! nor knew he this, that with her was to be no hearkening; for the mind of the gods that are forever is not quickly turned.", cite: `Nestor to Telemachus, Odyssey 3.141–147, ${MURRAY}` },
+        { text: "Half, indeed, of the host held back and remained there with Agamemnon, son of Atreus, shepherd of the host, but half of us embarked and rowed away; and swiftly the ships sailed, for a god made smooth the cavernous sea.", cite: `Nestor to Telemachus, Odyssey 3.155–158, ${MURRAY}` },
       ],
-      candidates: [troy()],
+      candidates: [
+        {
+          ...troy(),
+          modern: "Hisarlık, Turkey",
+          evidence: [
+            T("Nestor tells the departure story in Odyssey 3.130–164. Proteus's account of the voyage opens at 4.512–513."),
+            A("The excavated mound preserves a long sequence of settlements, including Late Bronze Age levels (UNESCO, Archaeological Site of Troy)."),
+            G("The pin represents the citadel mound. It marks the city or departure region and leaves the embarkation point open."),
+          ],
+          limits: "The excavated city provides a departure reference. The assembly site, the fleet anchorage and the course are unresolved.",
+        },
+      ],
     },
     {
       id: "cape",
       name: "The cape where the storm strikes",
-      summary: "As the fleet approaches the cape, a storm-wind drives it off course to the edge of the land held by Aegisthus. It reaches home only after the wind changes.",
+      summary: "Proteus says that Hera saves Agamemnon and his ships. As the king is about to reach steep Malea, a storm carries him to the edge of the country once held by Thyestes and now held by Aegisthus. The received account then describes a change of wind before the king steps onto his native land.",
       passages: [
-        { text: "But when he was now about to reach the steep height of Malea, then the storm-wind caught him up and bore him over the teeming deep, groaning heavily, to the border of the land, where aforetime Thyestes dwelt, but where now dwelt Thyestes' son Aegisthus. But when from hence too a safe return was shewed him, and the gods changed the course of the wind that it blew fair, and they reached home, then verily with rejoicing did Agamemnon set foot on his native land", cite: "Proteus to Menelaus, Odyssey 4.514–522, trans. Murray" },
+        { text: "But thy brother escaped, indeed, the fates and shunned them with his hollow ships, for queenly Hera saved him. But when he was now about to reach the steep height of Malea, then the storm-wind caught him up and bore him over the teeming deep, groaning heavily, to the border of the land, where aforetime Thyestes dwelt, but where now dwelt Thyestes' son Aegisthus.", cite: `Proteus to Menelaus, Odyssey 4.512–518, ${MURRAY}`, note: "Transmitted reading. Nilsson's route replaces Malea at 4.514 and drops 4.519–520." },
       ],
       candidates: [
-        malea(),
+        {
+          ...malea(),
+          evidence: [
+            G("The headland forms the southeastern tip of the Peloponnese. The route plots an approach to the cape; whether the fleet rounded it remains open."),
+            G("A northerly wind is a scenario for comparing tracks. Poupkou et al. (fig. 4) sample Etesian days in 1979–2009 at a central Aegean grid point."),
+            T("Herodotus 7.168 has the Corcyreans cite the Etesian winds as their reason for failing to reach Salamis; their claim follows his account of their decision to wait."),
+            S("Agamemnon's storm has no specified wind direction or season. Odysseus's north wind at Odyssey 9.79–81 belongs to his own voyage."),
+          ],
+          limits: "Malea is named in the transmitted text. Weather records illustrate sailing constraints under a stated scenario.",
+        },
         {
           id: "argive-cape",
           label: "Southern cape of the Argive peninsula",
           modern: "Southern Argolid (schematic point)",
           coords: [37.28, 23.2],
-          kind: "conjectural",
+          kind: "proxy",
           proposer: "Martin P. Nilsson",
           evidence: [
-            S("Nilsson substitutes “the southernmost cape of the Argive peninsula” for Malea at Odyssey 4.514 and removes 4.519–520, the lines in which the wind changes."),
-            S("He suggests Menelaus's own trouble at Malea may have introduced that cape into his brother's story."),
+            S("Nilsson (The Mycenaean Origin of Greek Mythology, pp. 71–72) proposes replacing “the steep height of Malea” at Odyssey 4.514 and dropping 4.519–520, the lines in which the wind changes."),
+            S("He connects the transmitted Malea reference with Menelaus's own difficulty near the cape."),
+            G("Nilsson's description leaves the precise headland open. The point at 37.28° N, 23.20° E is an explicit proxy."),
           ],
-          limits: "Makes the geographical case by changing the transmitted text. The mapped point is schematic.",
+          limits: "The reading depends on changes to the transmitted lines. Nauplia is a project landing hypothesis, independent of the proposed textual repair.",
         },
       ],
     },
     {
       id: "sounion",
-      name: "Cape Sounion (eastern approach)",
-      summary: "Not named in Agamemnon's story. The two Saronic routes pass the cape as alternatives to the southern detour.",
-      passages: [],
-      candidates: [{ ...sounion(), kind: "proxy", proposer: "Project routes B and C", limits: "A waypoint for the project's eastern approaches; Homer does not place Agamemnon here." }],
+      name: "Cape Sounion: a Saronic waypoint",
+      summary: "The two project routes toward the Saronic Gulf use Cape Sounion as a waypoint. In Nestor's account, he and Menelaus reach the cape and Menelaus stops to bury his helmsman Phrontis. No surviving Homeric passage assigns Agamemnon a stop here.",
+      passages: [
+        { text: "Now we were sailing together on our way from Troy, the son of Atreus and I, in all friendship; but when we came to holy Sunium, the cape of Athens, there Phoebus Apollo assailed with his gentle shafts and slew the helmsman of Menelaus, as he held in his hands the steering-oar of the speeding ship, even Phrontis, son of Onetor, who excelled the tribes of men in piloting a ship when the storm winds blow strong. So Menelaus tarried there, though eager for his journey, that he might bury his comrade and over him pay funeral rites.", cite: `Nestor on Menelaus, Odyssey 3.276–285, ${MURRAY}`, note: "Related Homeric passage. The sailors are Nestor and Menelaus, not Agamemnon." },
+      ],
+      candidates: [
+        {
+          ...sounion(),
+          kind: "proxy",
+          proposer: "Project routes 3B and 3C",
+          evidence: [
+            G("At the southeast end of Attica, the headland is a useful plotted reference for the eastern approach before the routes separate toward Epidauros and Kalamianos. The shared coastal leg is schematic."),
+            T("Odyssey 3.276–285 is a related account with different sailors."),
+            S("The arguments for landing infrastructure on the east coast come from the road and harbour studies (Hope Simpson; Tartaron et al.) and appear under the landing."),
+          ],
+          limits: "A modelling waypoint, not a landing. Proximity to other Homeric sailing accounts supports comparison at the headland, nothing more.",
+        },
+      ],
     },
     {
       id: "landing",
-      name: "The landing",
-      summary: "A watchman reports the king's arrival and Aegisthus sends a chariot to bring him to the feast. A landing therefore needs a shore within reach of Aegisthus's residence, which Homer describes without naming.",
+      name: "The landfall: storm shore and arrival",
+      summary: "After the wind changes, Agamemnon reaches his native land, steps ashore, kisses the ground and weeps. A lookout reports his arrival. Aegisthus goes with chariot and horses to bring him to a feast. Proteus leaves the final landing and the house unnamed. The storm-driven shore of 4.517–518 is a separate moment; each candidate here is a proposed final coastal approach.",
       passages: [
-        { text: "…to the border of the land, where aforetime Thyestes dwelt, but where now dwelt Thyestes' son Aegisthus.", cite: "Odyssey 4.517–518, trans. Murray" },
+        { text: "But when from hence too a safe return was shewed him, and the gods changed the course of the wind that it blew fair, and they reached home, then verily with rejoicing did Agamemnon set foot on his native land, and he clasped his land and kissed it, and many were the hot tears that streamed from his eyes, for welcome to him was the sight of his land.", cite: `Proteus on reaching home, Odyssey 4.519–523, ${MURRAY}` },
       ],
       candidates: [
         {
           ...nauplia(),
+          label: "Nauplia / Tiryns",
+          proposer: "Hope Simpson (port area); project routes 1 and 3A",
           evidence: [
-            ...nauplia().evidence.slice(0, 2),
-            S("Rob Hardy reads the border of Aegisthus's land as “probably meaning the border of the territory of Argos.”"),
-            G("A persistent north wind would oppose the leg from Malea up the Argolic Gulf, giving Homer's change of wind a practical role."),
+            A("Late Bronze Age roads connect Mycenae with neighbouring centres. Hope Simpson (ch. 1, on the Argolid highways) treats Tiryns, possibly together with Nauplion, as the main port area of palatial Mycenae."),
+            G("The pin stands for the coastal approach near Nauplia. Tiryns is a separate fortified centre inland of it. A northerly wind would oppose the model's northbound leg up the gulf."),
+            S("Hardy's note on Odyssey 4.517 interprets the unnamed edge of the land as probably the edge of Argos's territory. This is a regional reading and does not name Nauplia."),
           ],
-        },
-        {
-          id: "epidauros",
-          label: "Epidauros",
-          modern: "Palaia Epidavros, Saronic Gulf",
-          coords: [37.637, 23.16],
-          kind: "conjectural",
-          proposer: "Hope Simpson (road evidence); project route B",
-          evidence: [A("Hope Simpson traces a road and bridges between Epidauros and Tiryns, giving an eastern landing a practical connection to the inland network.")],
-          limits: "Shows a landing was practicable, not that the story uses it. The route was drawn by the project as an alternative to the southern detour.",
-        },
-        {
-          id: "kalamianos",
-          label: "Kalamianos",
-          modern: "Near Korphos, Saronic Gulf",
-          coords: [37.76, 23.13],
-          kind: "conjectural",
-          proposer: "Tartaron et al. (harbour evidence); project route C",
-          evidence: [A("A thirteenth-century BCE harbour settlement with buildings and routes into the hills; it “may have been Mycenae's principal Saronic harbor.”")],
-          limits: "Strong harbour archaeology, but no ancient text connects it with Agamemnon's return.",
+          limits: "The coastal connection is plausible at area scale. A Bronze Age landing point and the house of Aegisthus remain open.",
         },
         {
           id: "laconian-coast",
@@ -108,47 +131,187 @@ export const agamemnon: Hero = {
           modern: "Head of the Laconian Gulf (schematic point)",
           coords: [36.79, 22.62],
           kind: "proxy",
-          proposer: "Project model for the Laconian hypothesis",
-          evidence: [G("If the destination lies in Lacedaemon, Cape Malea stands near the entrance to the gulf the fleet would approach, on a broadly southwesterly heading that avoids the northbound leg.")],
-          limits: "No source names the Laconian landing. The point only shows a possible approach to Amyklai.",
+          proposer: "Project model for route 2",
+          evidence: [
+            G("The pin at approximately 36.79° N, 22.62° E represents an approach to the head of the gulf. The model avoids the northbound leg to Nauplia. Whether a specific ancient port served the inland approach requires independent evidence."),
+            T("Pindar and Pausanias support Amyklai as a later setting for the death and the cult."),
+            S("Schwartz's reading, as reported by Nilsson, takes the region to be Lacedaemon."),
+          ],
+          limits: "A modelling proxy. No cited ancient source names a Laconian landing for Agamemnon.",
+        },
+        {
+          id: "epidauros",
+          label: "Epidauros (coastal)",
+          modern: "Palaia Epidavros, Saronic Gulf",
+          coords: [37.637, 23.16],
+          kind: "conjectural",
+          proposer: "Hope Simpson (road evidence); project route 3B",
+          evidence: [
+            A("Hope Simpson discusses roads and bridges in the corridor connecting Epidauros and Tiryns. The candidate is coastal Palaia Epidavros, not the inland sanctuary."),
+            G("The east-coast approach illustrates possible movement from the Saronic Gulf into the Argive inland network."),
+          ],
+          limits: "Road evidence supports regional connectivity. The project supplies the sea leg and the proposed landing.",
+        },
+        {
+          id: "kalamianos",
+          label: "Kalamianos",
+          modern: "Near Korphos, Saronic Gulf",
+          coords: [37.76, 23.13],
+          kind: "conjectural",
+          proposer: "Tartaron et al. (harbour evidence); project route 3C",
+          evidence: [
+            A("The Saronic Harbors Archaeological Research Project documents a significant 13th-century BCE coastal settlement, with associated buildings and routes inland. Tartaron et al. (2011, p. 628) weigh its possible role as Mycenae's principal Saronic harbour."),
+            G("The point is the surveyed coastal site, not the centre of modern Korphos. The approach is a model."),
+          ],
+          limits: "Bronze Age use is well supported. A landfall specific to Agamemnon would require ancient testimony.",
         },
       ],
     },
     {
       id: "home",
-      name: "Home",
-      summary: "Two traditions place the king's inland destination, death and tomb on different sides of the Peloponnese.",
+      name: "Home, the banquet and later tomb traditions",
+      summary: "Aegisthus takes Agamemnon to his house and kills him at a banquet. In Book 11 Agamemnon's ghost also names Clytemnestra as Aegisthus's accomplice and says that she killed Cassandra beside him. Nestor says that Aegisthus rules Mycenae for seven years and that Orestes returns in the eighth to avenge his father. The city of Aegisthus's rule is named; the house of the murder is not.",
       passages: [
-        { text: "Seven years he reigned over Mycenae, rich in gold, after slaying the son of Atreus, and the people were subdued under him", cite: "Nestor, Odyssey 3.304–305, trans. Murray" },
-        { text: "Thus died the hero himself, the son of Atreus, when after long time he came unto famous Amyklai, and drew down with him to death the maiden prophetess", cite: "Pindar, Pythian 11.31–33, trans. Ernest Myers" },
+        { text: "Then he went with chariot and horses to summon Agamemnon, shepherd of the people, his mind pondering a dastardly deed. So he brought him up all unaware of his doom, and when he had feasted him he slew him, as one slays an ox at the stall. And not one of the comrades of the son of Atreus was left, of all that followed him, nor one of the men of Aegisthus, but they were all slain in the halls.", cite: `Proteus, Odyssey 4.532–537, ${MURRAY}` },
+        { text: "Seven years he reigned over Mycenae, rich in gold, after slaying the son of Atreus, and the people were subdued under him; but in the eighth came as his bane the goodly Orestes back from Athens, and slew his father's murderer, the guileful Aegisthus, for that he had slain his glorious father.", cite: `Nestor, Odyssey 3.304–310, ${MURRAY}` },
+        { text: "Thus died the hero himself, the son of Atreus, when after long time he came unto famous Amyklai, and drew down with him to death the maiden prophetess, after that he consumed with fire the Trojans' habitations of softness.", cite: "Pindar, Pythian 11.31–33, trans. Ernest Myers (1874)", note: "Later lyric: the Amyklai tradition." },
       ],
       candidates: [
         {
           id: "mycenae",
           label: "Mycenae",
-          modern: "Mykines, Argolid",
+          modern: "Mykines, inland centre in the Argolid",
           coords: [37.731, 22.756],
           kind: "named",
-          proposer: "Homer",
+          proposer: "Homer; Pseudo-Apollodorus, Epitome 6.23",
           evidence: [
-            T("Mycenae heads Agamemnon's entry in the Catalogue of Ships, and Nestor links the royal seat to Mycenae."),
-            L("Pausanias (2.16.6–7) records a tomb attributed to Agamemnon at Mycenae."),
+            T("The Catalogue of Ships gives Agamemnon command of the contingent of Mycenae and the surrounding places, a hundred ships (Iliad 2.569–580). That figure describes the force in the Catalogue, not the size of his returning fleet."),
+            T("Odyssey 3.304–310 identifies Mycenae as the seat of Aegisthus's reign. Epitome 6.23 explicitly places Agamemnon's return at Mycenae in its later version."),
+            A("Mycenae is an excavated Bronze Age palatial centre (UNESCO, Archaeological Sites of Mycenae and Tiryns). The pin marks the citadel; the Lion Gate documents its architecture."),
+            L("Pausanias 2.16.6–7 describes graves attributed to Agamemnon and his companions, and places Clytemnestra and Aegisthus outside the wall in the tradition he records."),
           ],
-          limits: "The citadel is secure but inland; the poem does not name its harbour.",
+          limits: "Site archaeology and ancient reception support the prominence of Mycenae. The banquet house and the individual tomb identifications remain open.",
         },
         {
           id: "amyklai",
           label: "Amyklai",
-          modern: "Near Sparta, Laconia",
+          modern: "Near Sparta, inland Laconia",
           coords: [37.037, 22.45],
           kind: "conjectural",
-          proposer: "Eduard Schwartz (as discussed by Nilsson)",
+          proposer: "Pindar; Eduard Schwartz (as reported by Nilsson)",
           evidence: [
-            T("Pindar places the deaths of Agamemnon and Cassandra at Amyklai."),
-            L("Pausanias (3.19.6) describes a sanctuary of Alexandra with “a statue of Clytaemnestra, together with what is supposed to be the tomb of Agamemnon.”"),
-            A("Salapata identifies Alexandra with Cassandra; votives from the early seventh century BCE show the two worshipped together as heroes."),
+            T("Pindar's Pythian 11.31–33 explicitly places the deaths of Agamemnon and Cassandra at Amyklai."),
+            L("Pausanias 3.19.6 reports the sanctuary of Alexandra, a statue of Clytemnestra and a tomb supposed to be Agamemnon's. Local tradition identifies Alexandra with Cassandra."),
+            A("Salapata interprets the offerings, including material from the early seventh century BCE, in terms of joint hero worship (see also Pavlides, Kernos 34). The votives date to their own archaeological contexts."),
+            S("Schwartz's Laconian reading is known here through Nilsson; see also J. M. Hall."),
           ],
-          limits: "Shows how the story became rooted at Amyklai from the seventh century on, not where a Bronze Age king landed.",
+          limits: "The literary and cult records document a Laconian tradition. The landing, the actual burial and the identification of excavated remains with individuals are unresolved.",
+        },
+      ],
+    },
+    {
+      id: "tenedos-epitome",
+      name: "Tenedos (later mythography)",
+      summary: "In this later account, Agamemnon sacrifices before setting out and calls at Tenedos. The same work later brings him to Mycenae with Cassandra (Epitome 6.23). The intervening track remains unclear.",
+      passages: [
+        { text: "After sacrificing, Agamemnon put to sea and touched at Tenedos.", cite: "Pseudo-Apollodorus, Epitome 6.5, trans. J. G. Frazer (1921)", note: "Later mythography, not Homer." },
+      ],
+      candidates: [
+        {
+          ...tenedos(),
+          proposer: "Pseudo-Apollodorus, Epitome 6.5",
+          evidence: [
+            T("Epitome 6.5 names Tenedos as a stop made by Agamemnon himself."),
+            T("In Odyssey 3.159–165 it is Nestor who visits Tenedos, and Odysseus who turns back to favour Agamemnon. Nestor's account leaves Agamemnon himself behind at Troy."),
+            G("Bozcaada lies just off the Troad. The pin stands for the island."),
+          ],
+          limits: "Named for Agamemnon only in the later mythographic branch. Homer does not bring him here, and the onward sailing is left open.",
+        },
+      ],
+    },
+    {
+      id: "lesbos-nagy",
+      name: "Lesbos and Messon (Nagy's lyric reconstruction)",
+      summary: "Sappho 17 invokes Hera and recalls a ritual involving the sons of Atreus after Troy. Gregory Nagy reads the festival and a proposed sacrifice as part of a Lesbian variant of both brothers' returns. The berth and the onward track are left open.",
+      passages: [],
+      candidates: [
+        {
+          ...lesbos(),
+          kind: "conjectural",
+          label: "Lesbos (island scale)",
+          proposer: "Gregory Nagy, “A poetics of sisterly affect”, §§51–67, 87, 95–109",
+          evidence: [
+            L("Sappho 17 recalls a ritual on Lesbos involving the sons of Atreus after Troy."),
+            T("Odyssey 3.165–179 describes Menelaus catching up with Nestor at Lesbos and the discussion of the route that follows. It is a comparison for Nagy's reconstruction; Chios and Psyria there are sailing landmarks."),
+          ],
+          limits: "A reconstructed stop from lyric and ritual. Homer places Menelaus at Lesbos, not Agamemnon.",
+        },
+        {
+          id: "messon",
+          label: "Messon sanctuary",
+          modern: "Mesa, central Lesbos (approximate)",
+          coords: [39.235, 26.27],
+          kind: "conjectural",
+          proposer: "Gregory Nagy (proposed sanctuary association)",
+          evidence: [L("Nagy associates the festival of Sappho 17 with the sanctuary at Messon, as the ritual setting of the Lesbian variant.")],
+          limits: "A candidate sanctuary context for the ritual, not a landing place. The mapped point is approximate.",
+        },
+      ],
+    },
+    {
+      id: "fleet-hazards",
+      name: "Tenos and Caphereus (fleet hazards)",
+      summary: "The mythographic branch recounts a broad storm on the fleet near Tenos and wrecks off Euboea. These are hazards for the Greek fleet as a whole; no passage assigns either landing to Agamemnon.",
+      passages: [],
+      candidates: [
+        {
+          id: "collective",
+          label: "Collective hazard, no stop for Agamemnon",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Pseudo-Apollodorus, Epitome 6.5–7; Proclus's summary of the Nostoi",
+          evidence: [
+            T("Epitome 6.5–7 recounts a storm on the fleet near Tenos and wrecks off Euboea."),
+            T("Proclus's summary places a storm around the Capherean rocks after Agamemnon sails, in its wider account of the Greek return."),
+          ],
+          limits: "A pin for an individual stop would need a passage that assigns the named landing to the hero, so none is drawn.",
+        },
+      ],
+    },
+    {
+      id: "crete-velleius",
+      name: "Crete (Velleius's foundation tradition)",
+      summary: "A separate Roman-era tradition has a storm drive Agamemnon to Crete, where he founds three cities. The text leaves the Cretan berth and the onward course open.",
+      passages: [],
+      candidates: [
+        {
+          id: "crete",
+          label: "Crete (regional tradition)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Velleius Paterculus, Roman History 1.1.2",
+          evidence: [T("Velleius associates Agamemnon's storm-driven arrival on Crete with the founding of Mycenae, Tegea and Pergamum there. The Cretan names belong to this separate foundation story.")],
+          limits: "A tradition at the scale of the island, with no named berth and no onward course.",
+        },
+      ],
+    },
+    {
+      id: "argos-aeschylus",
+      name: "Argos (Aeschylus's tragedy)",
+      summary: "Aeschylus dramatises the killing in an Argive setting. Clytemnestra cites Iphigenia and Aegisthus invokes the feast served to Thyestes: a different treatment of the murder from Homer's banquet.",
+      passages: [],
+      candidates: [
+        {
+          id: "argos",
+          label: "Argos (literary setting)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Aeschylus, Agamemnon",
+          evidence: [
+            T("Aeschylus, Agamemnon 184–247, 1412–1420 and 1577–1611 (trans. H. W. Smyth)."),
+            T("Strabo distinguishes the city, the region and wider senses of “Argos”."),
+          ],
+          limits: "Literary context for the home stage. A city pin for a precise murder site would require stronger localisation.",
         },
       ],
     },
@@ -157,9 +320,9 @@ export const agamemnon: Hero = {
     {
       id: "mycenae-malea",
       name: "Hypothesis 1: Mycenae via Cape Malea",
-      proposer: "Transmitted text; Hardy, Hope Simpson",
+      proposer: "Project reconstruction on the transmitted text; Hardy, Hope Simpson",
       description:
-        "Keeps Malea as a waypoint and Mycenae as the destination. The storm drives the fleet towards the Argolid, and the turn from a southbound course to the northbound passage up the gulf gives the change of wind a practical role. Follows the transmitted account most closely.",
+        "A project reconstruction that retains the transmitted Malea passage and uses Mycenae as the inland destination. Hardy's note reads the unnamed shore as probably Argive, and Hope Simpson supplies the evidence for a port network. The plotted track and the proposed Nauplia landfall are project choices.",
       stops: [
         { stage: "troy", candidate: "hisarlik" },
         { stage: "cape", candidate: "malea", via: AEGEAN_SOUTH },
@@ -170,9 +333,9 @@ export const agamemnon: Hero = {
     {
       id: "amyklai",
       name: "Hypothesis 2: A Laconian homecoming",
-      proposer: "Eduard Schwartz; Pindar, Pausanias",
+      proposer: "Project reconstruction of the Amyklai tradition; Pindar, Pausanias, Schwartz via Nilsson",
       description:
-        "Places Agamemnon and Aegisthus in Lacedaemon. If northerly winds persisted, this approach is easier to reconcile with the wind than the turn north to Nauplia.",
+        "A project reconstruction of the Amyklai tradition, supported by Pindar, Pausanias and cult evidence, with Schwartz as reported by Nilsson. Homer supplies Malea, Pindar supplies the setting of the death, and the coastal landing remains a model point.",
       stops: [
         { stage: "troy", candidate: "hisarlik" },
         { stage: "cape", candidate: "malea", via: AEGEAN_SOUTH },
@@ -183,9 +346,9 @@ export const agamemnon: Hero = {
     {
       id: "nilsson",
       name: "Hypothesis 3A: Without Malea, via the Argive cape",
-      proposer: "Martin P. Nilsson",
+      proposer: "Martin P. Nilsson (textual repair); project drawing",
       description:
-        "Nilsson's emended text puts the storm close to the Argolid, so the shore where the gale takes Agamemnon is the shore he recognises as home. Nauplia shows a possible approach; the shore where Aegisthus receives him remains unspecified.",
+        "Nilsson replaces Malea with the southernmost cape of the Argive peninsula and brackets Odyssey 4.519–520. He reads the storm as bringing Agamemnon to the edge of the Argolid itself, so the shore associated with Aegisthus is the home shore. The cape coordinate and the Nauplia approach are the project's schematic choices.",
       stops: [
         { stage: "troy", candidate: "hisarlik" },
         { stage: "cape", candidate: "argive-cape", via: [...TO_SOUNION, [37.25, 23.6]] },
@@ -196,8 +359,8 @@ export const agamemnon: Hero = {
     {
       id: "epidauros",
       name: "Hypothesis 3B: Saronic approach to Epidauros",
-      proposer: "Project route, on Hope Simpson's road evidence",
-      description: "An eastern approach from the Aegean past Sounion, drawn as an alternative to the southern detour.",
+      proposer: "Project route; Hope Simpson's road evidence",
+      description: "A project Saronic route past Sounion. Hope Simpson's road evidence concerns inland access from the east; it is not a textual identification of Agamemnon's route.",
       stops: [
         { stage: "troy", candidate: "hisarlik" },
         { stage: "sounion", candidate: "sounion", via: TO_SOUNION },
@@ -208,8 +371,8 @@ export const agamemnon: Hero = {
     {
       id: "kalamianos",
       name: "Hypothesis 3C: Saronic approach to Kalamianos",
-      proposer: "Project route, on Tartaron's harbour evidence",
-      description: "The same eastern approach, branching to the harbour settlement near Korphos.",
+      proposer: "Project route; Tartaron et al.'s harbour evidence",
+      description: "A project Saronic route past Sounion, branching to the harbour settlement near Korphos. The Saronic Harbors project provides the archaeological evidence for the settlement; it is not a textual identification of Agamemnon's route.",
       stops: [
         { stage: "troy", candidate: "hisarlik" },
         { stage: "sounion", candidate: "sounion", via: TO_SOUNION },
