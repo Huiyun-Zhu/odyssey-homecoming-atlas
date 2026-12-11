@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { LatLng, LegStyle, PlaceKind } from "@/data/types";
+import { cleanOceanPixels } from "./clean-ocean";
 
 export interface MapLine {
   id: string;
@@ -50,6 +51,35 @@ function escapeHtml(s: string) {
   return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
 }
 
+// Process the original tiles, keeping their land labels, roads and terrain intact.
+class CleanOceanLayer extends L.TileLayer {
+  override createTile(coords: L.Coords, done: L.DoneCallback): HTMLElement {
+    const canvas = document.createElement("canvas");
+    const size = this.getTileSize();
+    canvas.width = size.x;
+    canvas.height = size.y;
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.onload = () => {
+      const context = canvas.getContext("2d", { willReadFrequently: true });
+      if (!context) { done(new Error("Map tile canvas unavailable"), canvas); return; }
+      context.drawImage(image, 0, 0, size.x, size.y);
+      try {
+        const data = context.getImageData(0, 0, size.x, size.y);
+        cleanOceanPixels(data.data, size.x, size.y);
+        context.putImageData(data, 0, 0);
+        canvas.dataset["loaded"] = "true";
+        done(undefined, canvas);
+      } catch (error) {
+        done(error instanceof Error ? error : new Error("Map tile processing failed"), canvas);
+      }
+    };
+    image.onerror = () => done(new Error("Map tile failed to load"), canvas);
+    image.src = this.getTileUrl(coords);
+    return canvas;
+  }
+}
+
 export default function AtlasMap({ lines, markers, focus, overview, cardOpen, onMarkerClick, onLineClick }: Props) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -60,7 +90,7 @@ export default function AtlasMap({ lines, markers, focus, overview, cardOpen, on
   useEffect(() => {
     if (!el.current) return;
     const m = L.map(el.current, { zoomSnap: 0.25, worldCopyJump: true, minZoom: 3 }).setView([38, 17], 5);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    new CleanOceanLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "© OpenStreetMap contributors",
       maxZoom: 14,
     }).addTo(m);
