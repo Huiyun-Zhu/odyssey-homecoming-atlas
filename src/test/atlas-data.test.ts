@@ -51,4 +51,45 @@ describe("atlas data", () => {
     const r = ajax.routes.find((x) => x.id === "unlocated")!;
     expect(resolveRoute(ajax, r).segments).toHaveLength(0);
   });
+
+  it("gives every deployed Nestor and Diomedes route stop a primary passage", () => {
+    for (const id of ["nestor", "diomedes"]) {
+      const hero = heroes.find((h) => h.id === id)!;
+      const routeStageIds = new Set(hero.routes.flatMap((r) => r.stops.map((s) => s.stage)));
+      for (const stageId of routeStageIds) {
+        const stage = hero.stages.find((s) => s.id === stageId)!;
+        expect(stage.passages.length, `${id}/${stageId}`).toBeGreaterThan(0);
+        expect(stage.passages[0]!.text.length, `${id}/${stageId}`).toBeGreaterThan(100);
+      }
+    }
+  });
+
+  it("keeps Nestor's four routes and 25 entries while separating references, namesakes and coastal proxies", () => {
+    const nestor = heroes.find((h) => h.id === "nestor")!;
+    expect(nestor.routes).toHaveLength(4);
+    expect(nestor.routes.reduce((n, r) => n + r.stops.length, 0)).toBe(25);
+    const lesbos = nestor.stages.find((s) => s.id === "lesbos")!;
+    for (const id of ["chios", "psyria", "mimas"]) {
+      const candidate = lesbos.candidates.find((c) => c.id === id)!;
+      expect(candidate.coords).toBeNull();
+      expect(candidate.kind).toBe("unlocated");
+    }
+    const pylos = nestor.stages.find((s) => s.id === "pylos")!;
+    expect(pylos.candidates.find((c) => c.id === "eleian-pylos")!.coords).toEqual([37.899734, 21.518025]);
+    expect(pylos.candidates.find((c) => c.id === "triphylian-pylos")!.coords).toBeNull();
+    const kakovatos = nestor.routes.find((r) => r.id === "kakovatos")!.stops.at(-1)!;
+    expect(kakovatos.candidate).toBe("kakovatos-approach");
+    expect(kakovatos.overlandTo).toEqual([37.455, 21.65]);
+  });
+
+  it("keeps Diomedes's two routes and 12 entries while adding the supplement's contextual candidates", () => {
+    const diomedes = heroes.find((h) => h.id === "diomedes")!;
+    expect(diomedes.routes).toHaveLength(2);
+    expect(diomedes.routes.reduce((n, r) => n + r.stops.length, 0)).toBe(12);
+    const landing = diomedes.stages.find((s) => s.id === "landing")!;
+    expect(landing.candidates.find((c) => c.id === "temenion")!.coords).toBeNull();
+    expect(diomedes.stages.find((s) => s.id === "argos")!.candidates.some((c) => c.id === "tiryns")).toBe(true);
+    expect(diomedes.stages.find((s) => s.id === "daunia")!.passages[0]!.cite).toContain("Virgil, Aeneid 11.245–247");
+    expect(diomedes.stages.filter((s) => ["adriatic-traditions", "later-alternatives"].includes(s.id))).toHaveLength(2);
+  });
 });

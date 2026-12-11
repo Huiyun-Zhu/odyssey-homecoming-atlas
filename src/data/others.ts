@@ -1,4 +1,4 @@
-import { A, G, L, S, T, type Candidate, type Hero, type LatLng } from "./types";
+import { A, G, L, S, T, type Candidate, type Hero, type LatLng, type Passage } from "./types";
 import { AEGEAN_SOUTH, ROUND_PELOPONNESE, TO_SOUNION, geraestus, lesbos, malea, sounion, tenedos, troy } from "./shared";
 
 const nauplia = (): Candidate => ({
@@ -381,6 +381,27 @@ export const agamemnon: Hero = {
   ],
 };
 
+const TROY_DEPARTURE: Passage = {
+  text: "Half, indeed, of the host held back and remained there with Agamemnon, son of Atreus, shepherd of the host, but half of us embarked and rowed away; and swiftly the ships sailed, for a god made smooth the cavernous sea.",
+  cite: `Nestor to Telemachus, Odyssey 3.153–158, ${MURRAY}`,
+};
+const TENEDOS_QUARREL: Passage = {
+  text: "But when we came to Tenedos, we offered sacrifice to the gods, being eager to reach our homes, howbeit Zeus did not yet purpose our return, stubborn god, who roused evil strife again a second time. Then some turned back their curved ships and departed, even the lord Odysseus, the wise and crafty-minded, with his company, once more showing favour to Agamemnon, son of Atreus; but I with the full company of ships that followed me fled on, for I knew that the god was devising evil.",
+  cite: `Nestor to Telemachus, Odyssey 3.159–166, ${MURRAY}`,
+};
+const LESBOS_CROSSING: Passage = {
+  text: "And the warlike son of Tydeus fled and urged on his men; and late upon our track came fair-haired Menelaus, and overtook us in Lesbos, as we were debating the long voyage, whether we should sail to sea-ward of rugged Chios, toward the isle Psyria, keeping Chios itself on our left, or to land-ward of Chios past windy Mimas. So we asked the god to shew us a sign, and he shewed it us, and bade us cleave through the midst of the sea to Euboea, that we might the soonest escape from misery.",
+  cite: `Nestor to Telemachus, Odyssey 3.167–175, ${MURRAY}`,
+};
+const GERAESTUS_ARRIVAL: Passage = {
+  text: "And a shrill wind sprang up to blow, and the ships ran swiftly over the teeming ways, and at night put in to Geraestus. There on the altar of Poseidon we laid many thighs of bulls, thankful to have traversed the great sea.",
+  cite: `Nestor to Telemachus, Odyssey 3.176–179, ${MURRAY}`,
+};
+const ARGOS_ARRIVAL: Passage = {
+  text: "It was the fourth day when in Argos the company of Diomedes, son of Tydeus, tamer of horses, stayed their shapely ships; but I held on toward Pylos, and the wind was not once quenched from the time when the god first sent it forth to blow.",
+  cite: `Nestor to Telemachus, Odyssey 3.180–183, ${MURRAY}`,
+};
+
 const nestorOpening = [
   { stage: "troy", candidate: "hisarlik" },
   { stage: "tenedos", candidate: "bozcaada" },
@@ -396,67 +417,181 @@ export const nestor: Hero = {
   summary:
     "Nestor remembers the islands where his party stopped and the crossing it made in a favourable wind, and he knows where he ended up: Pylos. The poem names places along the Aegean crossing but leaves the final coastline and landing place open.",
   stages: [
-    { id: "troy", name: "Troy", summary: "The Greek fleet breaks up after the sack; Nestor sails with the first party.", passages: [], candidates: [troy()] },
+    {
+      id: "troy",
+      name: "Troy: the divided fleet",
+      summary:
+        "After Troy falls, Menelaus urges the Greeks to sail and Agamemnon wants them to stay and sacrifice to Athena. The army divides. Nestor launches his ships with the departing group while Agamemnon remains behind.",
+      passages: [TROY_DEPARTURE],
+      candidates: [
+        {
+          ...troy(),
+          evidence: [
+            A("Hisarlık preserves Late Bronze Age levels among a long sequence of occupation (UNESCO, Archaeological Site of Troy)."),
+            G("The pin identifies the settlement mound. A separate approximate coastal control point would be needed to measure an embarkation leg."),
+            T("Nestor narrates the division and departure in Odyssey 3.130–158."),
+          ],
+          limits: "Nestor names Troy as the departure region and leaves the embarkation beach and sailed course open.",
+        },
+      ],
+    },
     {
       id: "tenedos",
-      name: "Tenedos",
-      summary: "The Greeks sacrifice at Tenedos. A fresh dispute divides the fleet and Odysseus turns back.",
-      passages: [{ text: "But when we came to Tenedos, we offered sacrifice to the gods, being eager to reach our homes", cite: "Odyssey 3.159–160, trans. A. T. Murray" }],
-      candidates: [tenedos()],
+      name: "Tenedos: sacrifice and renewed quarrel",
+      summary:
+        "Nestor's group sacrifices at Tenedos, hoping to reach home. A fresh quarrel divides them. Odysseus turns back with his men to support Agamemnon, while Nestor continues with his own ships.",
+      passages: [TENEDOS_QUARREL],
+      candidates: [
+        {
+          ...tenedos(),
+          evidence: [
+            G("Bozcaada lies off the Troad. The gazetteer represents the island; the older model used a separate north-side offshore proxy."),
+            T("Odyssey 3.159–166 gives the visit. Pseudo-Apollodorus, Epitome 6.5 assigns Agamemnon a later visit in a different account."),
+          ],
+          limits: "The island is named. The landing beach, ritual site and subsequent channel remain open.",
+        },
+      ],
     },
     {
       id: "lesbos",
-      name: "Lesbos",
-      summary: "Menelaus catches up at Lesbos. The crews weigh two courses round Chios, then choose open water towards Euboea. These places are named while the crews are still deciding which way to go.",
-      passages: [],
-      candidates: [lesbos()],
+      name: "Lesbos: choosing the crossing",
+      summary:
+        "Menelaus catches up with Nestor's party on Lesbos. The crews discuss sailing seaward of Chios towards Psyria or landward past windy Mimas. They ask for a divine sign and are directed to cross the open sea towards Euboea.",
+      passages: [LESBOS_CROSSING],
+      candidates: [
+        {
+          ...lesbos(),
+          evidence: [
+            G("The west-coast point is representative. Chios, Psyria/Psara and Mimas are references in the route choice, not additional port calls."),
+            T("Odyssey 3.167–175 preserves the two alternatives and the divine sign. Psyria is an island; Mimas is a mainland headland or mountain."),
+          ],
+          limits: "The text names the meeting island. Its port and the exact track relative to Chios remain uncertain.",
+        },
+        {
+          id: "chios",
+          label: "Chios (route-choice reference)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Named in Odyssey 3.170–172",
+          evidence: [T("The crews consider keeping Chios on their left in the seaward option or passing landward of it.")],
+          limits: "A landmark in the deliberation, not a confirmed call, so no port marker or route leg is drawn.",
+        },
+        {
+          id: "psyria",
+          label: "Psyria / Psara (route-choice reference)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Named in Odyssey 3.170–171",
+          evidence: [G("Psyria is the islet towards which the seaward alternative would sail.")],
+          limits: "A sailing reference in one rejected alternative, not a visited island.",
+        },
+        {
+          id: "mimas",
+          label: "Windy Mimas (route-choice reference)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Named in Odyssey 3.172",
+          evidence: [G("Mimas is a mainland geographic feature in the landward alternative.")],
+          limits: "A headland or mountain used to describe a possible course, not a landing place.",
+        },
+      ],
     },
     {
       id: "geraestus",
-      name: "Geraestus",
-      summary: "The crews reach Geraestus by night and sacrifice to Poseidon after the crossing.",
-      passages: [],
+      name: "Geraestus: arrival by night",
+      summary: "A strong wind carries the ships across. They put in at Geraestus by night and thank Poseidon for the crossing with a sacrifice of bulls.",
+      passages: [GERAESTUS_ARRIVAL],
       candidates: [
         {
           ...geraestus(),
           evidence: [
-            ...geraestus().evidence,
+            A("Two Kimolian decrees attest a sanctuary of Poseidon Geraistios. The inscriptions and historical harbour help localise the later cult at Kastri (Hesperia, pp. 183–194)."),
             G("Lesbos to Geraestus is about 189.9 km in the sea-grid model: 8.54, 5.70 or 4.27 knots for 12, 18 or 24 hours under way."),
+            T("The arrival is at night, but Homer records neither departure time nor duration."),
           ],
-          limits: "Homer gives no departure hour, so the speeds are conditional. The grid leaves out wind, currents and Late Bronze Age shoreline changes.",
+          limits: "Historical cult evidence can anchor the named harbour. The sea grid supplies conditional speeds against a modern shoreline, not a measured ancient voyage.",
         },
       ],
     },
     {
       id: "sounion",
-      name: "Cape Sounion",
-      summary: "Nestor and Menelaus reach Sounion together; Menelaus stays to bury his helmsman. The fourth-day marker belongs to Diomedes's ships at Argos, so the duration of Nestor's own voyage remains open.",
-      passages: [],
-      candidates: [sounion()],
+      name: "Cape Sounion: Menelaus stays behind",
+      summary:
+        "Nestor recalls sailing with Menelaus as far as Sounion. Apollo kills Phrontis, Menelaus's helmsman, and Menelaus stays to bury him. This retrospective belongs to the later account of Menelaus's voyage, not the earlier crossing sequence in 3.130–183.",
+      passages: [
+        {
+          text: "Now we were sailing together on our way from Troy, the son of Atreus and I, in all friendship; but when we came to holy Sunium, the cape of Athens, there Phoebus Apollo assailed with his gentle shafts and slew the helmsman of Menelaus, as he held in his hands the steering-oar of the speeding ship, even Phrontis, son of Onetor, who excelled the tribes of men in piloting a ship when the storm winds blow strong. So Menelaus tarried there, though eager for his journey, that he might bury his comrade and over him pay funeral rites.",
+          cite: `Nestor on Menelaus, Odyssey 3.276–285, ${MURRAY}`,
+          note: "Retrospective passage. The burial belongs to Menelaus's party; the earlier crossing narrative does not specify this stop.",
+        },
+      ],
+      candidates: [
+        {
+          ...sounion(),
+          evidence: [
+            L("The standing temple belongs to the Classical sanctuary of Poseidon. Homer's Phrontis episode instead describes Apollo and a funeral."),
+            G("The headland is named and identifiable. ‘Shared reach’ is more precise than a confirmed landing by Nestor."),
+            T("Pseudo-Apollodorus, Epitome 6.1 groups Nestor and Diomedes as successful returners and contrasts them with Menelaus's storm, without supplying a measured itinerary."),
+          ],
+          limits: "The Sounion burial belongs to Menelaus's party. The exact moment and route of the separation remain open.",
+        },
+      ],
     },
     {
       id: "harbour",
-      name: "Harbour for the palace",
-      summary: "The palace at Ano Englianos is inland, so the first hypothesis needs a separate point on the coast.",
-      passages: [],
+      name: "Romanou: an approach to inland Pylos",
+      summary:
+        "Nestor says that he continued to Pylos, but the Odyssey names no shore for his arrival. When Telemachus visits years later, he finds people sacrificing on the shore. The inland palace requires a separate coastal approach in the Romanou model.",
+      passages: [
+        {
+          text: "Here the townsfolk on the shore of the sea were offering sacrifice of black bulls to the dark-haired Earth-shaker.",
+          cite: `Odyssey 3.5–6, ${MURRAY}`,
+          note: "Related Homeric passage: Telemachus's later visit, not Nestor's return from Troy.",
+        },
+      ],
       candidates: [
         {
           id: "romanou",
-          label: "Romanou",
+          label: "Romanou and the Selas floodplain",
           modern: "Coast north of Navarino Bay",
           coords: [36.985, 21.645],
           kind: "conjectural",
-          proposer: "Pylos Regional Archaeological Project",
-          evidence: [A("PRAP discusses a possible harbour basin at Romanou, giving the map a reason to choose this part of the coast.")],
-          limits: "A possible basin, with the precise landing left open. The remaining connection to the palace is over land.",
+          proposer: "Pylos Regional Archaeological Project; later harbour research",
+          evidence: [
+            A("PRAP used sediment cores to propose a rectangular basin and channel in the modified Selas floodplain. A later review notes that the artificial Late Helladic harbour remains controversial and has had limited follow-up (Harbours and Hinterlands, Romanou, p. 7)."),
+            G("The pin represents a coastal approach, distinct from the core and basin area, any proposed canal or ancient outlet, and the land route to the palace ridge."),
+            S("Romanou has been proposed for the Linear B place ro-o-wa. That toponym identification interprets administrative and landscape evidence; Homer leaves the harbour unnamed."),
+          ],
+          limits: "Romanou is a possible palace-port landscape. The dates, function, outlet and exact berth require distinct evidential claims.",
+        },
+        {
+          id: "navarino-landing",
+          label: "Navarino Bay landing proxy",
+          modern: "Illustrative coastal point near Koryphasion",
+          coords: [36.94, 21.68],
+          kind: "proxy",
+          proposer: "Project illustration for the Koryphasion coastal model",
+          evidence: [
+            G("This separate point keeps a possible bay landing distinct from the promontory and Classical settlement at Koryphasion."),
+            T("Telemachus's shore sacrifice helps discuss the relation between shore and town, but belongs to a different voyage."),
+          ],
+          limits: "An illustrative landing marker only. The age and location of landscape features remain independent research questions.",
         },
       ],
     },
     {
       id: "pylos",
-      name: "Pylos",
-      summary: "The Catalogue of Ships gives Nestor Pylos and ninety ships, and Telemachus finds him there. The question is twofold: which place is the Pylos of the poem, and where could the ships have landed to reach it?",
-      passages: [],
+      name: "Pylos: the home named by Nestor",
+      summary:
+        "Nestor says he kept sailing for Pylos and the wind stayed with him. The fourth-day arrival in the same sentence concerns Diomedes's company at Argos. The candidates preserve the ancient debate over which Pylos Nestor called home.",
+      passages: [
+        ARGOS_ARRIVAL,
+        {
+          text: "It contains a sanctuary of Athena with the title Coryphasia, and a house called the house of Nestor, in which there is a painting of him.",
+          cite: "Pausanias 4.36.2, trans. W. H. S. Jones",
+          note: "Ancient witness in context. The full paragraph also names tombs and a cattle cave.",
+        },
+      ],
       candidates: [
         {
           id: "englianos",
@@ -464,13 +599,13 @@ export const nestor: Hero = {
           modern: "Messenia",
           coords: [37.027, 21.695],
           kind: "conjectural",
-          proposer: "Excavated ‘Palace of Nestor’",
+          proposer: "University of Cincinnati excavations; Messenian reconstruction",
           evidence: [
-            A("The strongest archaeological anchor for a Late Bronze Age centre in Messenia."),
-            A("Its Linear B evidence supports the association with Pylos."),
-            G("About 709.4 km of modelled sea distance from Troy via Romanou, excluding the inland approach."),
+            A("The Mycenaean palace and its extensive Linear B archive provide the strongest site-level support for the Messenian reconstruction; pu-ro belongs to the Bronze Age administrative record."),
+            G("The palace stands inland on a ridge. Hypothesis 1 uses the Romanou coastal model before an overland connection; the modelled sea distance is about 709.4 km."),
+            T("Odyssey 3.180–183 names Pylos as Nestor's destination. Odyssey 3.1–15 describes Telemachus's later visit; Iliad 2.591–602 links Nestor to Pylos and gives him ninety ships in the expedition catalogue."),
           ],
-          limits: "The preferred reconstruction on archaeological grounds, not on distance. The poem never names the port.",
+          limits: "The palace and archive anchor the pairing with Bronze Age Pylos. Nestor's personal residence and voyage remain literary claims, and the poem never names the port.",
         },
         {
           id: "koryphasion",
@@ -478,38 +613,92 @@ export const nestor: Hero = {
           modern: "Bay of Navarino, Messenia",
           coords: [36.957, 21.657],
           kind: "conjectural",
-          proposer: "Pausanias 4.36.1–5",
+          proposer: "Pausanias 4.36.1–3",
           evidence: [
-            L("Pausanias associates Nestor with the coastal Pylos at Koryphasion."),
-            G("About 703.5 km in the model, slightly closer than Romanou."),
+            L("Pausanias reports a sanctuary of Athena Koryphasia, a house attributed to Nestor, and tomb and cattle-cave traditions."),
+            G("This pin represents the promontory and Classical settlement, separate from the illustrative Navarino landing proxy. The model reports about 703.5 km."),
+            T("Thucydides 4.3 and 4.26–41 concern Pylos and Sphacteria in 425 BCE and clarify the historical location, not the Homeric voyage."),
           ],
-          limits: "A local tradition from a later source than the palace evidence.",
+          limits: "The ancient reception tradition has a firm geographical focus. Its buildings and tombs do not date the Homeric voyage.",
         },
         {
           id: "triphylia",
-          label: "Triphylian Pylos",
-          modern: "Western Peloponnese (regional endpoint)",
+          label: "Triphylian coastal proxy",
+          modern: "Near Lepreon, western Peloponnese (regional endpoint)",
           coords: [37.5, 21.58],
           kind: "proxy",
-          proposer: "Strabo 8.3.7, 14, 26–29",
+          proposer: "Project coastal proxy for Strabo's regional reading",
           evidence: [
-            T("Strabo argues from the geography of the Homeric poems for a Pylos in Triphylia."),
-            G("About 763.2 km in the model."),
+            G("The regional coastal proxy is separate from the unlocated ancient place record. The model's roughly 763.2 km total depends on this selected endpoint."),
+            T("Strabo 8.3.7, 14 and 26–29 uses rival place names and Homeric geography to favour Triphylia, including the Alpheus and the geography of Nestor's youthful exploits."),
           ],
-          limits: "The city has no secure position, so the model uses a regional endpoint. The distance reflects where the scenario places the approach; it cannot locate the city.",
+          limits: "Strabo localises a region in an ancient geographical debate, not a shore at which the returning fleet moored. The settlement and port coordinates remain open.",
+        },
+        {
+          id: "triphylian-pylos",
+          label: "Triphylian Pylos (ancient place record)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Strabo's regional reading; Pleiades 573490",
+          evidence: [S("The gazetteer leaves the ancient site unlocated; the Atlas coastal proxy must not be mistaken for a securely identified settlement.")],
+          limits: "An unlocated place record, provided to keep the literary identification separate from the model endpoint.",
         },
         {
           id: "kakovatos",
-          label: "Kakovatos",
+          label: "Kakovatos archaeological site",
           modern: "Triphylia",
           coords: [37.455, 21.65],
           kind: "conjectural",
-          proposer: "Wilhelm Dörpfeld",
+          proposer: "Wilhelm Dörpfeld, Alt-Pylos (1908)",
           evidence: [
-            A("An early Mycenaean site gives this historical interpretation a concrete place to plot."),
-            G("About 763.4 km in the model, practically the same as the regional Triphylian scenario."),
+            A("The early Mycenaean settlement and rich tholos tombs include Late Helladic IIA material. Modern re-excavation documented settlement buildings as well as the previously known tombs, a different chronological profile from the later palatial archive at Ano Englianos."),
+            S("Dörpfeld's 1908 Alt-Pylos linked the site to the Homeric debate (AM 33, pp. 295–317, pls. XV–XVII), separately from Strabo's regional reading."),
+            G("The site is inland of the modelled sea endpoint. The 0.2 km difference between the published Triphylian model totals has no power to distinguish their literary identifications."),
           ],
-          limits: "Weaker support than the Messenian palace. Distance cannot distinguish two destinations on the same stretch of coast.",
+          limits: "The archaeological feature supports a site-specific proposal; the actual landing remains unspecified and requires its own coastal proxy.",
+        },
+        {
+          id: "kakovatos-approach",
+          label: "Kakovatos coastal approach",
+          modern: "Schematic sea endpoint west of the site",
+          coords: [37.45, 21.55],
+          kind: "proxy",
+          proposer: "Project model for Dörpfeld's site identification",
+          evidence: [G("This separate sea endpoint allows the model to draw an overland connection to the archaeological site rather than sailing to the settlement pin.")],
+          limits: "A modelling feature only. No ancient source identifies this shore as Nestor's berth.",
+        },
+        {
+          id: "eleian-pylos",
+          label: "Eleian Pylos (ancient namesake)",
+          modern: "Pleiades 570639 representative point",
+          coords: [37.899734, 21.518025],
+          kind: "conjectural",
+          proposer: "Strabo 8.3.7, 26–29; Pausanias 4.36.1 and 6.22.5–6",
+          evidence: [
+            T("Strabo records Eleian Pylos among the three rival names. Pausanias distinguishes its foundation tradition and describes its site."),
+            G("The pin uses the Pleiades representative point for the ancient namesake; it is not a plotted return landing."),
+          ],
+          limits: "An ancient namesake and rival claim in the Pylos debate. Any return landing remains open.",
+        },
+      ],
+    },
+    {
+      id: "gerenia",
+      name: "Gerenia: biographical context",
+      summary: "Nestor's epithet and later traditions about his upbringing or refuge belong before the homecoming from Troy, not to its itinerary.",
+      passages: [],
+      candidates: [
+        {
+          id: "gerenia",
+          label: "Gerenia (related-place note)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Pausanias 3.26.8–9; Odyssey 3.102",
+          evidence: [
+            L("Pausanias preserves versions in which Nestor grew up at Gerenia or took refuge there when Heracles captured Pylos."),
+            T("The epithet ‘Gerenian’ appears at Odyssey 3.102."),
+          ],
+          limits: "Biographical context before the homecoming. No return voyage stop or coordinate is inferred.",
         },
       ],
     },
@@ -556,12 +745,12 @@ export const nestor: Hero = {
       id: "kakovatos",
       name: "Hypothesis 4: Kakovatos",
       proposer: "Wilhelm Dörpfeld",
-      description: "Tests Dörpfeld's identification of Nestor's Pylos with the early Mycenaean site at Kakovatos.",
+      description: "Tests Dörpfeld's identification of Nestor's Pylos with the early Mycenaean site at Kakovatos, using a separate coastal approach and an overland connection.",
       metrics: [{ label: "Modelled sea distance", value: "≈ 763.4 km" }],
       stops: [
         ...nestorOpening,
         { stage: "sounion", candidate: "sounion", via: [[37.6, 24.16]] },
-        { stage: "pylos", candidate: "kakovatos", via: [...TO_PYLOS, [37.45, 21.55]] },
+        { stage: "pylos", candidate: "kakovatos-approach", via: TO_PYLOS, overlandTo: [37.455, 21.65] },
       ],
     },
   ],
@@ -576,47 +765,161 @@ export const diomedes: Hero = {
   summary:
     "Nestor singles out the ships of Diomedes's men, which moor at Argos on the fourth day. Argos is the place named by the poem, but the city lies inland. The map has to account for both the destination in the story and the coast where the ships could have come in.",
   stages: [
-    { id: "troy", name: "Troy", summary: "After the division at Tenedos, Diomedes, the son of Tydeus, also flees and urges on his men (Odyssey 3.167).", passages: [], candidates: [troy()] },
-    { id: "tenedos", name: "Tenedos", summary: "The sacrifice and renewed division of the fleet.", passages: [], candidates: [tenedos()] },
-    { id: "lesbos", name: "Lesbos", summary: "The intermediate landfalls are narrated for the group, not for Diomedes alone.", passages: [], candidates: [lesbos()] },
-    { id: "geraestus", name: "Geraestus", summary: "The shared crossing ends on Euboea. Assigning the later stop at Sounion to Diomedes would require a further assumption.", passages: [], candidates: [geraestus()] },
+    {
+      id: "troy",
+      name: "Troy: the departure group",
+      summary:
+        "The Greeks split at Troy after a quarrel over whether to sail or stay and sacrifice to Athena. Nestor leaves with part of the fleet and later names Diomedes among those who press on after the second quarrel at Tenedos.",
+      passages: [TROY_DEPARTURE],
+      candidates: [
+        {
+          ...troy(),
+          evidence: [
+            A("The archaeological mound preserves many settlement phases, including Late Bronze Age levels (UNESCO, Archaeological Site of Troy)."),
+            T("Odyssey 3.130–167 gives the split and places Diomedes in the group that continues after it. Pseudo-Apollodorus, Epitome 6.1 later describes Nestor, Diomedes and Menelaus sailing in company."),
+          ],
+          limits: "The city serves as a departure-region pin. An exact anchorage or an individual ship's track remains unlocated.",
+        },
+      ],
+    },
+    {
+      id: "tenedos",
+      name: "Tenedos: Diomedes presses on",
+      summary:
+        "The departing Greeks make offerings at Tenedos. When another quarrel breaks out, Odysseus turns back and Nestor continues. Diomedes also urges his men to sail on; Menelaus then catches up on Lesbos.",
+      passages: [TENEDOS_QUARREL],
+      candidates: [
+        {
+          ...tenedos(),
+          evidence: [
+            G("The island-scale location leaves the berth and sacrifice site unplaced."),
+            T("The sacrifice is narrated in the plural. Diomedes is named as pressing onward in Odyssey 3.167, so his use of Tenedos is a reading of the shared itinerary."),
+          ],
+          limits: "Attribute the stop to Nestor's company account and the order to sail onward to Diomedes; no individual berth is known.",
+        },
+      ],
+    },
+    {
+      id: "lesbos",
+      name: "Lesbos: the shared route discussion",
+      summary:
+        "Diomedes presses on with his men. Menelaus catches up with the company on Lesbos while they consider how to pass Chios. A divine sign directs them across open water towards Euboea.",
+      passages: [LESBOS_CROSSING],
+      candidates: [
+        {
+          ...lesbos(),
+          evidence: [
+            G("Lesbos is marked as an island with an approximate west-coast model control. Chios, Psyria and Mimas remain route-choice references."),
+            T("The Greek dual at Odyssey 3.168 links the two leaders. Nestor narrates the deliberation collectively and leaves the anchorage open."),
+          ],
+          limits: "The intermediate landfall belongs to the group narrative, not to Diomedes alone, and the exact anchorage is unknown.",
+        },
+        {
+          id: "chios",
+          label: "Chios (route-choice reference)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Named in Odyssey 3.170–172",
+          evidence: [T("The company considers sailing seaward or landward of Chios before the divine sign directs it towards Euboea.")],
+          limits: "A geographic reference in the deliberation, not a confirmed call, so no port marker or route leg is drawn.",
+        },
+        {
+          id: "psyria",
+          label: "Psyria / Psara (route-choice reference)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Named in Odyssey 3.170–171",
+          evidence: [G("Psyria is the islet towards which the seaward alternative would sail.")],
+          limits: "A sailing reference in one rejected alternative, not a visited island.",
+        },
+        {
+          id: "mimas",
+          label: "Windy Mimas (route-choice reference)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Named in Odyssey 3.172",
+          evidence: [G("Mimas is a mainland geographic feature in the landward alternative.")],
+          limits: "A headland or mountain used to describe a possible course, not a landing place.",
+        },
+      ],
+    },
+    {
+      id: "geraestus",
+      name: "Geraestus: the last shared arrival",
+      summary:
+        "The company crosses to Euboea and puts in at Geraestus by night. The narrative next gives Diomedes's fourth-day arrival at Argos and leaves his final sea leg undescribed.",
+      passages: [GERAESTUS_ARRIVAL],
+      candidates: [
+        {
+          ...geraestus(),
+          evidence: [
+            A("The two Kimolian decrees provide later epigraphic evidence for the sanctuary of Poseidon Geraistios."),
+            G("The harbour at the south end of Euboea is more precise than an island-centre marker and remains distinct from the offshore routing point."),
+            T("This is the final named shared arrival in Odyssey 3.167–179. Diomedes is not mentioned in the later Sounion episode at 3.276–285."),
+          ],
+          limits: "Geraestus anchors the shared company account. Assigning the later stop at Sounion to Diomedes would require a further assumption.",
+        },
+      ],
+    },
     {
       id: "landing",
-      name: "The Argos landing",
-      summary: "The final sea leg to Argos is left open. Two coastal points on the Argolic Gulf could serve the inland city.",
-      passages: [],
+      name: "The Argos landing: which shore?",
+      summary:
+        "Nestor says that the ships of Diomedes's men moor at Argos on the fourth day, then returns to his own voyage towards Pylos. Argos is the destination name; the surveyed or plotted coast points are alternatives for the unspecified landing shore.",
+      passages: [ARGOS_ARRIVAL],
       candidates: [
         {
           ...nauplia(),
-          proposer: "Project hypothesis 1, from the Catalogue of Ships",
+          label: "Nauplia coastal candidate",
+          proposer: "Project hypothesis 1; Strabo 8.6.2; Hope Simpson",
           evidence: [
-            T("The Catalogue of Ships places Argos and walled Tiryns in the contingent led by Diomedes, Sthenelus and Euryalus (Iliad 2.559–568)."),
-            G("Nauplia lies on the northern shore of the gulf near Tiryns, a coastal point from which travellers could continue inland."),
-            G("About 159.9 km from Geraestus: at least 3.60, 2.40 or 1.80 knots for 24, 36 or 48 hours under way."),
+            A("Nearby Tiryns is a Late Bronze Age fortified centre with substantial remains. Hope Simpson discusses the larger road and port network and its relation to Mycenae."),
+            G("Nauplia is the possible coastal point; Tiryns is a separate inland or formerly coast-adjacent citadel landscape. The two points represent different features."),
+            T("Iliad 2.559–568 names Tiryns and Argos. Strabo 8.6.2 describes Nauplia as an Argive naval station, a later source for coastal access."),
+            G("About 159.9 km from Geraestus: at least 3.60, 2.40 or 1.80 knots for 24, 36 or 48 hours under way. These great-circle values are lower-bound scenarios, not navigable tracks."),
           ],
-          limits: "Homer marks arrival on the fourth day but not where the count starts or the hours under sail. The Bronze Age landing site is unknown.",
+          limits: "The combination supplies a plausible coastal and inland connection. Neither source identifies a berth used by this fleet, and Homer does not specify where the fourth-day count starts.",
         },
         {
           id: "asine",
-          label: "Asine",
+          label: "Asine / Kastraki",
           modern: "Near Tolo, Argolic Gulf",
           coords: [37.527, 22.875],
           kind: "conjectural",
           proposer: "Project hypothesis 2, from the Catalogue of Ships",
           evidence: [
-            T("Asine also appears in the catalogue entry for the contingent."),
-            A("The archaeological site occupies a coastal promontory."),
-            G("About 154.6 km from Geraestus: at least 3.48, 2.32 or 1.74 knots for 24, 36 or 48 hours."),
+            A("Swedish excavations document Bronze Age activity. Combined underwater fieldwork describes a wider harbour area towards the Tolo–Romvi strait; apparent waterfront structures require individual dates."),
+            G("The site occupies a coastal promontory flanked by beaches. The harbour study encompasses a wider zone than the acropolis pin."),
+            T("Asine is a Catalogue town in the contingent. Pausanias 2.36.4–5 gives later destruction and settlement traditions."),
+            G("About 154.6 km from Geraestus: at least 3.48, 2.32 or 1.74 knots for 24, 36 or 48 hours. These are lower-bound great-circle scenarios."),
           ],
-          limits: "The catalogue names the towns of the expedition, not the return landing. The two distances differ by only 5.3 km and give little reason to favour either.",
+          limits: "The topography supports comparison and does not decide where the returning boats moored. The 5.3 km difference from Nauplia does not distinguish the hypotheses.",
+        },
+        {
+          id: "temenion",
+          label: "Temenion (coastal research note)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Strabo 8.6.2; Pausanias 2.38.1",
+          evidence: [
+            L("Pausanias connects the coastal area to Temenus and notes cults of Poseidon and Aphrodite."),
+            G("Strabo places Temenion by the sea, 26 stadia from Argos, giving another coastal access reference closer to the inland centre."),
+          ],
+          limits: "A low-confidence regional research note with the identification and period kept visible. A Bronze Age berth or a Diomedes-specific visit would require independent evidence.",
         },
       ],
     },
     {
       id: "argos",
-      name: "Argos",
-      summary: "The destination of the Homeric homecoming.",
-      passages: [],
+      name: "Argos: the destination and its region",
+      summary:
+        "The Iliad gives Diomedes, Sthenelus and Euryalus a contingent drawn from Argos, Tiryns and other towns. In the Odyssey, Nestor reports that Diomedes's company reaches Argos on the fourth day, a destination that can encompass its coastal approaches.",
+      passages: [
+        {
+          text: "And they that held Argos and Tiryns, famed for its walls, and Hermione and Asine, that enfold the deep gulf, Troezen and Eïonae and vine-clad Epidaurus, and the youths of the Achaeans that held Aegina and Mases,—these again had as leaders Diomedes, good at the war-cry, and Sthenelus, dear son of glorious Capaneus. And with them came a third, Euryalus, a godlike warrior, son of king Mecisteus, son of Talaus; but leader over them all was Diomedes, good at the war-cry. And with these there followed eighty black ships.",
+          cite: "The Catalogue of Ships, Iliad 2.559–568, trans. A. T. Murray (1924)",
+        },
+      ],
       candidates: [
         {
           id: "argos",
@@ -624,47 +927,166 @@ export const diomedes: Hero = {
           modern: "Argos, Argolid",
           coords: [37.63, 22.72],
           kind: "named",
-          proposer: "Named in Odyssey 3.180–182",
-          evidence: [T("Nestor: on the fourth day the companions of Diomedes moored their ships at Argos.")],
-          limits: "The city is named but lies inland, so the ships must have come in elsewhere on the gulf.",
+          proposer: "Named in Odyssey 3.180–183",
+          evidence: [
+            L("Pausanias 2.24.2 attributes the shrine of Athena Oxyderkes to Diomedes and connects it with Athena clearing his sight at Troy; compare Iliad 5.124–128."),
+            G("The city pin is inland, so the model uses an overland connection from the coast. Strabo 8.6.5–7 discusses differing uses of the name Argos."),
+            T("The Catalogue's eighty ships describe the expedition contingent, not the size of the returning fleet."),
+          ],
+          limits: "The text establishes an Argive homecoming. It leaves the returning contingent size and precise shore open; ships should not be described as moored at the inland city pin.",
+        },
+        {
+          id: "tiryns",
+          label: "Tiryns",
+          modern: "Fortified Bronze Age centre near Nauplia",
+          coords: [37.599, 22.799],
+          kind: "named",
+          proposer: "Iliad 2.559–568; UNESCO World Heritage record",
+          evidence: [
+            A("Tiryns is a Late Bronze Age fortified centre with substantial architectural remains, separate from the Nauplia coastal candidate."),
+            T("The Catalogue names walled Tiryns and Argos in Diomedes's contingent."),
+            G("The site belongs to the inland or formerly coast-adjacent citadel landscape linked to the possible Nauplia approach."),
+          ],
+          limits: "An archaeological centre and Catalogue town, not an identified berth for the returning ships.",
         },
       ],
     },
     {
       id: "daunia",
-      name: "Later traditions in southern Italy",
-      summary: "Later accounts give Diomedes a place in the stories of Daunia. The passages leave the voyage from Argos to Italy unspecified, so these places are not drawn as a route.",
-      passages: [],
+      name: "Daunia: later foundations and port geography",
+      summary:
+        "In later accounts Diomedes becomes a founder in Daunia. Virgil's envoys find him establishing Argyripa and seek military help, which he refuses. Strabo names Argyrippa and Canusium in the foundation tradition and describes Salapia separately as Argyrippa's port.",
+      passages: [
+        {
+          text: "He was founding a town, named Argyripa after his ancestral people, on the conquered fields of Iapygian Garganus.",
+          cite: "Virgil, Aeneid 11.245–247, trans. J. W. Mackail",
+          note: "Later Latin witness: Venulus reports to the Latins. The envoys' report and Diomedes's refusal to enter a new war extend through 11.295.",
+        },
+      ],
       candidates: [
         {
           id: "arpi",
-          label: "Argyrippa (Arpi)",
+          label: "Argyrippa / Argos Hippium / Arpi",
           modern: "Near Foggia, Apulia",
           coords: [41.56, 15.6],
           kind: "conjectural",
-          proposer: "Strabo 6.3.9",
-          evidence: [L("Strabo records traditions crediting Diomedes with founding Argyrippa, later called Arpi."), T("In the Aeneid (11.225–247) envoys find Diomedes in Italy.")],
-          limits: "A foundation tradition. It belongs to later sources; Argos remains the Homeric destination.",
+          proposer: "Strabo 6.3.9; Virgil, Aeneid 11",
+          evidence: [
+            G("The Arpi site near Foggia is an inland settlement; the Greek and Latin name variants are kept together."),
+            T("Strabo gives the name sequence and reports the city's attribution to Diomedes. Virgil's foundation narrative is a separate Roman literary witness."),
+            S("The University of Zurich source register distinguishes the literary association from the lack of an identified local find for Diomedes himself."),
+          ],
+          limits: "A foundation tradition anchored to an ancient settlement. The route from Argos remains open.",
         },
         {
           id: "canusium",
-          label: "Canusium",
+          label: "Canusium / Canosa di Puglia",
           modern: "Canosa di Puglia",
           coords: [41.22, 16.07],
           kind: "conjectural",
           proposer: "Strabo 6.3.9",
-          evidence: [L("Strabo also credits Diomedes with the foundation of Canusium.")],
-          limits: "A foundation tradition, without a narrated voyage.",
+          evidence: [
+            G("Strabo describes a town in the plain and an emporium of the Canusitae on the Aufidus, modern Ofanto; the inland city and river facility are separate features."),
+            T("In Strabo 6.3.9, ‘Both are said to have been founded by Diomedes’ refers to Canusium and Argyrippa."),
+          ],
+          limits: "The passage attests the foundation claim and regional port geography, without a Diomedes landing or secure itinerary.",
         },
         {
           id: "salapia",
-          label: "Salapia",
+          label: "Salapia / Salpia wetland and port landscape",
           modern: "Apulian coast",
           coords: [41.39, 15.96],
           kind: "conjectural",
+          proposer: "Strabo 6.3.9; Vitruvius 1.4.12; Goffredo and Totten (2024)",
+          evidence: [
+            A("Survey, excavation and environmental work distinguish pre-Roman Salpia vetus, Roman Salapia and medieval Salpi, with changes in lagoon access; the pin's phase must be explicit when using site imagery."),
+            G("Strabo calls Salapia the Argyrippini's port and discusses the river and lagoon separately from the foundation of the two inland cities."),
+            T("Vitruvius 1.4.12 gives Diomedes and Elpias of Rhodes as rival founders of Old Salpia and describes the later relocation and opening of the lagoon to the sea."),
+          ],
+          limits: "The material anchors a later settlement and port history. It leaves the hero's place of landing unresolved.",
+        },
+      ],
+    },
+    {
+      id: "adriatic-traditions",
+      name: "Sipontum and the Adriatic traditions",
+      summary:
+        "Strabo reports a further foundation claim at Sipus, traditions of Diomedes's disappearance and his men becoming birds, and competing endings to his story. Excavated cult evidence in Dalmatia answers a different question from the ancient island names.",
+      passages: [],
+      candidates: [
+        {
+          id: "sipontum",
+          label: "Sipus / Sipontum",
+          modern: "Near Manfredonia, Apulia (approximate)",
+          coords: [41.6, 15.883],
+          kind: "conjectural",
           proposer: "Strabo 6.3.9",
-          evidence: [L("Strabo identifies Salapia as the port of Argyrippa.")],
-          limits: "Anchors the Italian traditions geographically; it is not attested as Diomedes's landing.",
+          evidence: [T("Strabo reports a further foundation claim at Sipus alongside traditions of Diomedes's disappearance and his men becoming birds.")],
+          limits: "A foundation-tradition card, not a narrated leg from Argos or evidence for a particular landing.",
+        },
+        {
+          id: "diomedean-islands",
+          label: "Islands of Diomedes (regional motif)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Strabo 6.3.9; MANTO source register",
+          evidence: [T("Strabo records competing endings, including return home, remaining in Italy and the Heneti's apotheosis account. The island names have competing modern correlations.")],
+          limits: "A regional island-motif note. No single modern island equation is treated as secure.",
+        },
+        {
+          id: "tremiti",
+          label: "Tremiti Islands (modern correlation)",
+          modern: "Apulia, Italy (approximate island-group point)",
+          coords: [42.12, 15.51],
+          kind: "conjectural",
+          proposer: "Modern correlation registered separately from Strabo's account",
+          evidence: [S("The Tremiti equation is one modern identification of the Islands of Diomedes and must remain separately sourced from the ancient island motif.")],
+          limits: "A modern correlation, not a secure identification of the islands Strabo described or a plotted voyage.",
+        },
+        {
+          id: "palagruza",
+          label: "Palagruža (cult evidence)",
+          modern: "Dalmatian island (approximate)",
+          coords: [42.39, 16.26],
+          kind: "conjectural",
+          proposer: "Čače, Johnston, Kirigin and Šešelj, corpus of Greek graffiti from Dalmatia",
+          evidence: [A("Pottery graffiti and related finds support the presence of a sanctuary of Diomedes on Palagruža.")],
+          limits: "The material shows later cult and maritime activity. It does not settle which island Strabo described or supply the hero's voyage.",
+        },
+        {
+          id: "cape-ploca",
+          label: "Cape Ploča (cult evidence)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Čače, Johnston, Kirigin and Šešelj, corpus of Greek graffiti from Dalmatia",
+          evidence: [A("The edited corpus distinguishes Cape Ploča from Palagruža and records material associated with Diomedes's cult.")],
+          limits: "Later cult evidence, kept separate from the island identification and from any reconstructed itinerary.",
+        },
+      ],
+    },
+    {
+      id: "later-alternatives",
+      name: "Aegialia and Libya: separate later accounts",
+      summary: "These later episodes are preserved by different witnesses and remain separate from Homer's Argive homecoming.",
+      passages: [],
+      candidates: [
+        {
+          id: "aegialia",
+          label: "Aegialia and Cometes (later episode)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Pseudo-Apollodorus, Epitome 6.9",
+          evidence: [T("Epitome 6.9 makes Nauplius responsible for bringing Aegialia and Cometes together.")],
+          limits: "A related literary note about Diomedes's household, not a place on his Homeric return route.",
+        },
+        {
+          id: "libya",
+          label: "Libya (regional later account)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Pseudo-Plutarch, Parallel Stories 23, attributing Juba, Libyan History 3",
+          evidence: [T("Pseudo-Plutarch attributes to Juba a storm-driven landfall in Libya and rescue by Callirrhoe.")],
+          limits: "A regional-scale account from a named later witness. It is not connected to the Argive homecoming by a drawn route.",
         },
       ],
     },
