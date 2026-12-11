@@ -27,8 +27,6 @@ export const agamemnon: Hero = {
   epithet: "Home by way of Cape Malea",
   summary:
     "Agamemnon weeps and kisses the ground when he reaches home; a lookout alerts Aegisthus, who comes with chariot and horses, brings him to a feast and kills him. Proteus names Cape Malea, well south of a direct voyage to Mycenae. The position of the cape is what leads to different reconstructions of the final approach.",
-  note:
-    "The received Odyssey gives Troy, the approach to Malea, an unnamed shore once held by Thyestes, an arrival in native land and a banquet in Aegisthus's house. It leaves the sea track, the storm shore, the final harbour and the place of the murder unresolved. “The border of the land”, “native land” and “Aegisthus's house” are three distinct roles: the received account moves from one to the next, while Nilsson's textual repair makes the first two converge. Mycenae is named in other Homeric passages. Later traditions that give Agamemnon other stops are listed below as related places.",
   stages: [
     {
       id: "troy",

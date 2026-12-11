@@ -75,8 +75,6 @@ export const odysseus: Hero = {
   epithet: "Ten years to Ithaca",
   summary:
     "The voyage from Troy to Ithaca takes ten years, most of them spent ashore. Odysseus sets out with twelve ships, loses eleven in a single harbour, and comes home asleep aboard a Phaeacian ship. A bay where twelve crews can land poses a different geographical question from an island a lone survivor reaches on wreckage.",
-  note:
-    "Not drawn as routes: M. L. West (“Odysseus re-routed”, 2016, pp. 13–23) reconstructs an earlier, three-year homecoming with Crete as an island-scale node after the storm (Odyssey 14.378–385), Egypt and Pharos as proposed transfers from Menelaus's story, and the Levant, Libya and Thesprotia at regional scale; the seven years on Ogygia belong to a later expansion. His regional readings are attached to the stops they concern. Samuel Butler's Sicilian itinerary (The Authoress of the Odyssey, chs. IX–X) appears here as single candidates under each stop. Tim Severin's The Ulysses Voyage (1987) and Ernle Bradford's Ulysses Found (1963) still need a separate comparison before mapping. All three drawn routes end at Ithaki by atlas convention.",
   stages: [
     {
       id: "troy",
