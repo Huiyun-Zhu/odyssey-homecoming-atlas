@@ -19,7 +19,7 @@ export function findCandidate(stage: Stage, candidateId: string | undefined): Ca
   return stage.candidates.find((c) => c.id === candidateId);
 }
 
-/** Resolves a route into its ordered stops and drawable segments. Unlocated stops produce no segment. */
+/** Resolves a route into its ordered stops and drawable segments. Unlocated stops and stops marked noLeg produce no arriving segment. */
 export function resolveRoute(hero: Hero, route: Route): { stops: ResolvedStop[]; segments: Segment[] } {
   const stops: ResolvedStop[] = [];
   const segments: Segment[] = [];
@@ -35,7 +35,7 @@ export function resolveRoute(hero: Hero, route: Route): { stops: ResolvedStop[];
     if (!candidate.coords) return;
 
     const named = candidate.kind === "named";
-    if (prev) {
+    if (prev && !stop.noLeg) {
       const style: LegStyle = stop.leg ?? (prev.named && named ? "attested" : "inferred");
       segments.push({ coords: [prev.coords, ...(stop.via ?? []), candidate.coords], style });
     }

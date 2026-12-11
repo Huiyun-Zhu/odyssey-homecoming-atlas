@@ -1127,39 +1127,159 @@ export const diomedes: Hero = {
 
 const WEST_OF_CRETE: LatLng[] = [[36.1, 23.38], [35.2, 23.3]];
 
+const menelausOpening = [
+  { stage: "tenedos", candidate: "bozcaada" },
+  { stage: "lesbos", candidate: "lesbos" },
+  { stage: "geraestus", candidate: "porto-kastri", via: [[38.2, 24.78], [38.0, 24.66]] as LatLng[] },
+  { stage: "sounion", candidate: "sounion", via: [[37.75, 24.3]] as LatLng[] },
+  { stage: "malea", candidate: "malea", via: [[36.9, 23.65]] as LatLng[] },
+];
+/** Shared Homeric ending: the text gives the events but no course, so neither stop receives a measured line. */
+const menelausEnding = [
+  { stage: "nile", candidate: "nile-region" },
+  { stage: "lacedaemon", candidate: "sparta", noLeg: true },
+];
+
 export const menelaus: Hero = {
   id: "menelaus",
   name: "Menelaus",
   epithet: "A divided fleet and the problem of Pharos",
   summary:
-    "Menelaus returns in the eighth year, an elapsed absence rather than eight years of sailing. Did he himself stop on Crete, or did his five ships reach Egypt while another part of the fleet was wrecked there? A second question concerns Pharos, which Homer places a day's sail from Egypt. These involve different passages and are not one continuous itinerary.",
+    "Menelaus returns in the eighth year, an elapsed absence rather than eight years of sailing. Did he himself stop on Crete, or did his five ships reach Egypt while another part of the fleet was wrecked there? A second question concerns Pharos, which Homer places a day's sail from Egypt. The Egyptian branch and the Cretan episode are competing versions of one portion of the voyage; both carry the same Homeric ending, from Pharos back to the Nile and home to Lacedaemon.",
   stages: [
     {
       id: "tenedos",
-      name: "Departure",
-      summary: "The catalogue does not identify the port from which Menelaus sailed home. He later catches up with Nestor's party at Lesbos.",
-      passages: [],
-      candidates: [tenedos(true)],
+      name: "Departure from the Troad",
+      summary:
+        "Menelaus urges the Greeks to sail, while Agamemnon wants to remain and appease Athena. Part of the fleet leaves. Nestor recalls sacrificing with his group on Tenedos and a second quarrel. Menelaus is individually named again when he catches up at Lesbos.",
+      passages: [
+        {
+          text: "Then in truth Menelaus bade all the Achaeans think of their return over the broad back of the sea, but in no wise did he please Agamemnon, for he was fain to hold back the host and to offer holy hecatombs, that he might appease the dread wrath of Athena,—fool! nor knew he this, that with her was to be no hearkening; for the mind of the gods that are forever is not quickly turned.",
+          cite: `Nestor to Telemachus, Odyssey 3.141–147, ${MURRAY}`,
+        },
+        {
+          text: "But when we came to Tenedos, we offered sacrifice to the gods, being eager to reach our homes, howbeit Zeus did not yet purpose our return, stubborn god, who roused evil strife again a second time.",
+          cite: `Nestor to Telemachus, Odyssey 3.159–161, ${MURRAY}`,
+        },
+      ],
+      candidates: [
+        {
+          ...tenedos(true),
+          evidence: [
+            G("Bozcaada is the offshore island of the Troad. The pin at 39.83° N, 26.05° E is the shared starting point of the model."),
+            T("Odyssey 3.141–179 distinguishes Menelaus's policy at Troy from the collective sacrifice at Tenedos and his joining at Lesbos. Pseudo-Apollodorus, Epitome 6.1 and Proclus give differently compressed departures."),
+          ],
+          limits: "A model origin with a group-source note. The actual embarkation harbour and Menelaus's individual sequence between Troy and Lesbos are unknown.",
+        },
+        {
+          ...troy(),
+          proposer: "Standard identification; city and departure region",
+          evidence: [
+            A("Hisarlık is the multi-period site of Troy, with Late Bronze Age levels (UNESCO, Archaeological Site of Troy)."),
+            T("The Catalogue identifies Menelaus's Laconian contingent (Iliad 2.581–590)."),
+          ],
+          limits: "Marks the city and departure region. It does not identify the harbour from which Menelaus's ships put out.",
+        },
+      ],
+    },
+    {
+      id: "lesbos",
+      name: "Lesbos: Menelaus catches up",
+      summary:
+        "Menelaus catches up with Nestor and Diomedes on Lesbos. The company considers two courses around Chios. A divine sign sends them across open water towards Euboea.",
+      passages: [LESBOS_CROSSING],
+      candidates: [
+        {
+          ...lesbos(),
+          modern: "Lesbos, Greece (island-scale marker)",
+          evidence: [
+            T("Menelaus “overtook us in Lesbos, as we were debating the long voyage” (Odyssey 3.168–169)."),
+            G("Chios, Psyria and Mimas describe alternative courses considered during the meeting; they are not stops (Dickinson College Commentaries on Odyssey 3)."),
+          ],
+          limits: "The meeting is explicit. The harbour and the exact track across the Aegean are unspecified.",
+        },
+      ],
+    },
+    {
+      id: "geraestus",
+      name: "Geraestus: the shared arrival",
+      summary: "The ships cross open water with a strong wind, arrive at Geraestus at night and sacrifice to Poseidon.",
+      passages: [GERAESTUS_ARRIVAL],
+      candidates: [
+        {
+          ...geraestus(),
+          evidence: [
+            T("The arrival and the sacrifice are narrated in the plural, for the whole company (Odyssey 3.176–179)."),
+            L("Later inscribed decrees attest the sanctuary of Poseidon Geraistios (Two Kimolian Dikast Decrees from Geraistos, Hesperia, pp. 183–194)."),
+            G("The harbour-area gazetteer entry is used (ToposText, Geraistos / Porto Kastri)."),
+          ],
+          limits: "The arrival and sacrifice are collective. “At night” gives the time of arrival, not a sailing duration.",
+        },
+      ],
     },
     {
       id: "sounion",
-      name: "Cape Sounion",
-      summary: "Menelaus stops at Sounion after the death of his helmsman Phrontis.",
-      passages: [],
-      candidates: [sounion()],
+      name: "Cape Sounion: the burial of Phrontis",
+      summary:
+        "Nestor and Menelaus sail together as far as Sounion. Apollo kills Phrontis, Menelaus's helmsman, while he is steering. Menelaus interrupts his voyage to bury and honour him. Nestor gives no length for the delay.",
+      passages: [
+        {
+          text: "Now we were sailing together on our way from Troy, the son of Atreus and I, in all friendship; but when we came to holy Sunium, the cape of Athens, there Phoebus Apollo assailed with his gentle shafts and slew the helmsman of Menelaus, as he held in his hands the steering-oar of the speeding ship, even Phrontis, son of Onetor, who excelled the tribes of men in piloting a ship when the storm winds blow strong. So Menelaus tarried there, though eager for his journey, that he might bury his comrade and over him pay funeral rites.",
+          cite: `Nestor to Telemachus, Odyssey 3.276–285, ${MURRAY}`,
+        },
+      ],
+      candidates: [
+        {
+          ...sounion(),
+          evidence: [
+            T("Odyssey 3.276–285 joins the two captains at Sounion and assigns the delay to Menelaus. Epitome 6.29 also names Sounion and then sends Menelaus to Crete."),
+            A("The headland's documented sanctuary of Poseidon supplies later sacred context. The standing Classical temple and the story of Phrontis are evidence from different periods."),
+            G("The headland at the southern tip of Attica gives a secure regional point (Pleiades 580108)."),
+          ],
+          limits: "A secure cape. The poem gives no burial site on it and no length for the delay.",
+        },
+      ],
     },
     {
       id: "malea",
-      name: "Cape Malea",
-      summary: "A storm strikes at Cape Malea and divides the fleet (Odyssey 3.286–290).",
-      passages: [],
-      candidates: [malea()],
+      name: "Cape Malea: the storm divides the fleet",
+      summary:
+        "Menelaus makes for the steep headland of Malea. Zeus unleashes winds and waves and divides the fleet. Nestor next describes wrecked ships on Crete and five ships carried to Egypt.",
+      passages: [
+        {
+          text: "But when he in his turn, as he passed over the wine-dark sea in the hollow ships, reached in swift course the steep height of Malea, then verily Zeus, whose voice is borne afar, planned for him a hateful path and poured upon him the blasts of shrill winds, and the waves were swollen to huge size, like unto mountains. Then, parting his ships in twain, he brought some to Crete, where the Cydonians dwelt about the streams of Iardanus.",
+          cite: `Nestor to Telemachus, Odyssey 3.286–293, ${MURRAY}`,
+        },
+        {
+          note: "Historical witness: the Corcyraeans' explanation",
+          text: "They had prepared an excuse for the Greeks, which they did in fact use. When the Greeks blamed them for failing to come to their aid, the Corcyraeans said they had crewed sixty triremes but could not round Malea because of the Etesian winds. That was how they had missed Salamis, they said, and cowardice had played no part in their absence from the sea battle.",
+          cite: "Herodotus 7.168.4, translation from the project supplement",
+        },
+      ],
+      candidates: [
+        {
+          ...malea(),
+          evidence: [
+            G("The cape is at the southeastern tip of the Peloponnese, opposite the waters around Kythera. It marks the approximate point of the narrative's storm; the Tenedos-to-Malea total is a model distance."),
+            T("Herodotus 7.168.2–4 says the Corcyraeans waited off Pylos and Taenarum to see how the war would go. The wind claim is their explanation to the Greeks."),
+            G("Modern summer Etesian statistics illustrate regional wind hazards (Poupkou et al., 1979–2009)."),
+          ],
+          limits: "The pin stands for a storm and fleet-divergence event. The Homeric storm has no specified season or initial wind bearing; the southwest wind in 3.295 belongs to the Cretan coast scene.",
+        },
+      ],
     },
     {
       id: "crete",
-      name: "Crete",
-      summary: "In Nestor's account some ships are wrecked near Crete while the other five are carried to Egypt; the passage does not place Menelaus among the wrecked. A later version takes Menelaus himself to Crete.",
-      passages: [],
+      name: "Crete: Menelaus himself (later version)",
+      summary:
+        "In Nestor's account the Cretan wreck concerns part of the fleet and does not place Menelaus on the island. A later compilation drives Menelaus himself from Sounion to Crete and then into broader wanderings. The fleet wreck has its own card under the related places.",
+      passages: [
+        {
+          note: "Homeric context: Nestor does not place Menelaus on Crete",
+          text: "Then, parting his ships in twain, he brought some to Crete, where the Cydonians dwelt about the streams of Iardanus.",
+          cite: `Nestor to Telemachus, Odyssey 3.291–292, ${MURRAY}`,
+        },
+      ],
       candidates: [
         {
           id: "south-crete",
@@ -1169,60 +1289,325 @@ export const menelaus: Hero = {
           kind: "proxy",
           proposer: "Project model, illustrating Pseudo-Apollodorus, Epitome 6.29",
           evidence: [
-            T("The Epitome explicitly has Menelaus driven from Sounion to Crete before further wandering."),
-            G("The two modelled sections after Malea total 880.4 km."),
+            T("Epitome 6.29 explicitly drives Menelaus himself from Sounion to Crete and then into broader wanderings. In 6.1 the same compilation gives a shorter Egypt account."),
+            G("The arbitrary point (34.85° N, 24.90° E) illustrates a possible branch. The two modelled sections after Malea total 880.4 km; the 12.6 km difference from Hypothesis 1 reflects the selected control points."),
           ],
-          limits: "Evidence for a later narrative version, not a detail to insert into Homer. The waypoint is the project's choice; the difference from Hypothesis 1 depends on the chosen points.",
+          limits: "Evidence for a later narrative version, not a detail to insert into Homer. The chart's Malea and Pharos come from joining accounts; the precise waypoints, stop order and landfalls remain open.",
+        },
+      ],
+    },
+    {
+      id: "egypt",
+      name: "Egypt: the five ships arrive",
+      summary:
+        "Wind and sea carry five ships to Egypt, where Menelaus wanders and gathers wealth. This first arrival is a separate event from the later detention at Pharos, and the landfall is unnamed.",
+      passages: [
+        {
+          text: "But the five other dark-prowed ships the wind, as it bore them, and the wave brought to Egypt. So he was wandering there with his ships among men of strange speech, gathering much livelihood and gold; but meanwhile Aegisthus devised this woeful work at home.",
+          cite: `Nestor to Telemachus, Odyssey 3.299–302, ${MURRAY}`,
+        },
+      ],
+      candidates: [
+        {
+          id: "egypt-region",
+          label: "Egypt (region only)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Odyssey 3.299–302; Proclus's summary of the Nostoi",
+          evidence: [
+            T("Odyssey 3.299–302 gives five ships and Egypt as the outcome of the storm. Odyssey 4.81–85 includes Egypt in the account of much broader wanderings."),
+            T("Proclus likewise has five ships reach Egypt following a storm."),
+          ],
+          limits: "A regional event. The Egyptian landing and its chronological relation to the list of wanderings are unspecified, so no point is placed.",
         },
       ],
     },
     {
       id: "pharos",
-      name: "Pharos and Egypt",
-      summary: "Menelaus's five ships are carried to Egypt. Homer places the island of Pharos a day's sail with a fair wind from Aigyptos (Odyssey 4.351–359).",
-      passages: [],
+      name: "Pharos: twenty days without wind",
+      summary:
+        "Menelaus says the gods hold him back because he has left sacrifices undone. He describes a sheltered harbour and a water supply on Pharos. For twenty days there are no sailing winds. With supplies running low, Eidothea intervenes and teaches him how to catch Proteus, who can tell him how to get home.",
+      passages: [
+        {
+          text: "In Egypt, eager though I was to journey hither, the gods still held me back, because I offered not to them hecatombs that bring fulfillment, and the gods ever wished that men should be mindful of their commands. Now there is an island in the surging sea in front of Egypt, and men call it Pharos, distant as far as a hollow ship runs in a whole day when the shrill wind blows fair behind her. Therein is a harbor with good anchorage, whence men launch the shapely ships into the sea, when they have drawn supplies of black water. There for twenty days the gods kept me, nor ever did the winds that blow over the deep spring up, which speed men's ships over the broad back of the sea. And now would all my stores have been spent and the strength of my men, had not one of the gods taken pity on me and saved me, even Eidothea, daughter of mighty Proteus, the old man of the sea; for her heart above all others had I moved.",
+          cite: `Menelaus to Telemachus, Odyssey 4.351–365, ${MURRAY}`,
+        },
+      ],
       candidates: [
         {
           id: "pharos",
           label: "Pharos",
-          modern: "Alexandria, Egypt",
+          modern: "Alexandria, Egypt (island-scale centre)",
           coords: [31.213, 29.885],
           kind: "proxy",
-          proposer: "Named in Odyssey 4.355; used as a proxy for the Egyptian episode",
+          proposer: "Named in Odyssey 4.355; used as the model endpoint for the Egyptian episode",
           evidence: [
-            T("Pharos is named as the island where Menelaus is detained."),
+            T("Odyssey 4.351–395 supplies the anchorage, the detention and the meeting with Eidothea. The twenty days (4.360–369) are a detention while the winds fail; no sailing time elapses."),
+            T("Strabo 17.1.6 supplies later Alexandrian geography. Pliny, Natural History 5.34 repeats a former day's sail and records the island's later connection to the city."),
+            A("CEAlex's orthophoto and excavation photographs document the submerged Lighthouse site and other later structures at Qaitbay; these are Ptolemaic, Roman or later."),
+            G("Ancient Pharos is taken as an island-scale centre (Pleiades 727197). Today's headland and engineered harbour belong to a changed shoreline."),
             G("The modelled Malea–Pharos section is 867.8 km; the common Tenedos–Sounion–Malea section is 465.3 km."),
           ],
-          limits: "A proxy for a later Egyptian episode, not an immediate landfall. Homer does not establish a direct Malea–Pharos crossing, and no duration is given for the leg.",
+          limits: "The pin is a model endpoint. The island account does not identify the first landfall, the exact Bronze Age beach, the berthing point or a direct Cape Malea–Pharos track.",
+        },
+      ],
+    },
+    {
+      id: "nile",
+      name: "Return to the Nile: sacrifices and memorial",
+      summary:
+        "Menelaus follows Proteus's instructions. He sails back from Pharos to the Nile, moors his ships, makes the required sacrifices and raises a memorial mound for Agamemnon. He then sets out for home and says the gods give him a fair wind and a swift return. The poem leaves his Greek port and the course of the crossing unnamed.",
+      passages: [
+        {
+          text: "So back again to the waters of Aegyptus, the heaven-fed river, I sailed, and there moored my ships and offered hecatombs that bring fulfillment. But when I had stayed the wrath of the gods that are forever, I heaped up a mound to Agamemnon, that his fame might be unquenchable. Then, when I had made an end of this, I set out for home, and the immortals gave me a fair wind, and brought me swiftly to my dear native land.",
+          cite: `Menelaus to Telemachus, Odyssey 4.581–586, ${MURRAY}`,
+        },
+        {
+          note: "Proteus explains the required return",
+          text: "For it is not thy fate to see thy friends, and reach thy well-built house and thy native land, before that thou hast once more gone to the waters of Aegyptus, the heaven-fed river, and hast offered holy hecatombs to the immortal gods who hold broad heaven. Then at length shall the gods grant thee the journey thou desirest.",
+          cite: `Proteus, as retold by Menelaus, Odyssey 4.475–480, ${MURRAY}`,
+        },
+      ],
+      candidates: [
+        {
+          id: "nile-region",
+          label: "The Nile (river at regional scale)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Odyssey 4.475–480 and 4.581–586",
+          evidence: [
+            T("The “heaven-fed river” is explicit in Odyssey 4.477 and 4.581. The return to it is an attested narrative step."),
+            T("Menelaus leaves Pharos at dawn (4.575–586) and speaks of a swift return after the Nile rituals. Both are narrative markers; no numerical sailing time is stated."),
+          ],
+          limits: "The branch of the river, the mooring and the mound for Agamemnon have no known coordinates. The Canopic reference point is discussed on the separate Aigyptos card.",
+        },
+      ],
+    },
+    {
+      id: "lacedaemon",
+      name: "Lacedaemon: Menelaus at home",
+      summary:
+        "Telemachus and Nestor's son Peisistratus reach Lacedaemon by chariot. They find Menelaus hosting wedding celebrations at his palace; Helen joins the guests later in the scene (4.120–146). Their visit establishes that Menelaus and Helen are back home in Greece. The crossing from Egypt is marked “course and landing site unspecified”, so no line is drawn to this stop.",
+      passages: [
+        {
+          text: "And they came to the hollow land of Lacedaemon with its many ravines, and drove to the palace of glorious Menelaus. Him they found giving a marriage feast to his many kinsfolk for his noble son and daughter within his house.",
+          cite: `Narrator, Odyssey 4.1–4, ${MURRAY}`,
+        },
+      ],
+      candidates: [
+        {
+          id: "sparta",
+          label: "Sparta and the Eurotas valley",
+          modern: "Sparti, Laconia (region-level anchor)",
+          coords: [37.074, 22.43],
+          kind: "named",
+          proposer: "Lacedaemon named in Odyssey 4.1; Sparta point from Pleiades 570685",
+          evidence: [
+            T("Odyssey 4.1–19 and 15.1–10 locate Menelaus's household in Lacedaemon."),
+            T("Iliad 2.581–590 lists Sparta, Amyclae and other communities in his contingent. The catalogue describes a realm, with no landing sequence (Hope Simpson, The Catalogue of the Ships in the Iliad)."),
+            G("The inland Sparta point is a region-level anchor. It keeps the sea arrival distinct from the inland home."),
+          ],
+          limits: "A home region, not a harbour. The arrival port and the inland track are left open.",
+        },
+        {
+          id: "greek-landfall",
+          label: "Greek landfall (unknown)",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Odyssey 4.585–586",
+          evidence: [T("“The immortals gave me a fair wind, and brought me swiftly to my dear native land.” No port, course or number of days is given.")],
+          limits: "The maritime crossing from Egypt has no measured geometry: course and landing site unspecified.",
+        },
+        {
+          id: "menelaion",
+          label: "Therapne (Menelaion)",
+          modern: "Menelaion ridge, east of Sparta",
+          coords: [37.066, 22.454],
+          kind: "conjectural",
+          proposer: "Royal and cult landscape; Pausanias 3.19.9",
+          evidence: [
+            A("Mycenaean buildings on the ridge and later votives at the shrine document different phases (Oxford Classical Dictionary, “Menelaion”; Hope Simpson)."),
+            L("Pausanias 3.19.9 records a sanctuary of Menelaus and the local claim that he and Helen were buried there. The attribution concerns cult and reception."),
+          ],
+          limits: "The site can illustrate the Spartan hinterland and the historical cult. Assigning the Homeric house an exact coordinate remains hypothetical.",
+        },
+        {
+          id: "ayios-vasileios",
+          label: "Ayios Vasileios",
+          modern: "Near Xirokambi, Laconia",
+          coords: [36.981, 22.478],
+          kind: "conjectural",
+          proposer: "Archaeological comparison (Vasilogamvrou et al.)",
+          evidence: [A("The excavated palatial complex and Linear B documents establish a Mycenaean administrative centre in Laconia.")],
+          limits: "Supports the regional setting. The poetry supplies no named match to the excavation.",
+        },
+        {
+          id: "gythion",
+          label: "Gythion, Cranae and Migonitis",
+          modern: "Gytheio, Laconian Gulf",
+          coords: [36.761, 22.565],
+          kind: "conjectural",
+          proposer: "Laconian coastal context; Pausanias 3.21.6 and 3.22.1–2",
+          evidence: [
+            L("Pausanias places Gythium on the coast and associates nearby Cranae and Migonitis with Helen's departure and with dedications made by Menelaus after his return."),
+            G("The area offers a coastal reference south of inland Sparta, as context or an optional access scenario."),
+          ],
+          limits: "Pausanias records what Menelaus did after he got home. The text gives no landfall there.",
+        },
+      ],
+    },
+    {
+      id: "crete-wreck",
+      name: "Crete: the wrecked ships",
+      summary:
+        "Nestor first places part of the fleet off Crete in a landscape of rivers, headlands and reefs. Some crews escape, but waves smash their ships. Wind and sea carry five other ships to Egypt. This is a fleet event: it does not put Menelaus himself on Crete.",
+      passages: [
+        {
+          text: "Then, parting his ships in twain, he brought some to Crete, where the Cydonians dwelt about the streams of Iardanus. Now there is a smooth cliff, sheer towards the sea, on the border of Gortyn in the misty deep, where the Southwest Wind drives the great wave against the headland on the left toward Phaestus, and a little rock holds back a great wave. Thither came some of his ships, and the men with much ado escaped destruction, howbeit the ships the waves dashed to pieces against the reef. But the five other dark-prowed ships the wind, as it bore them, and the wave brought to Egypt. So he was wandering there with his ships among men of strange speech, gathering much livelihood and gold; but meanwhile Aegisthus devised this woeful work at home.",
+          cite: `Nestor to Telemachus, Odyssey 3.291–302, ${MURRAY}`,
+        },
+      ],
+      candidates: [
+        {
+          id: "kommos",
+          label: "Kommos and Cape Nisos",
+          modern: "Kommos, south-central Crete (approximate)",
+          coords: [35.013, 24.761],
+          kind: "conjectural",
+          proposer: "A. Taramelli (1899), as traced by J. W. Shaw",
+          evidence: [
+            A("The Kommos excavations document a Bronze Age harbour community and proposed maritime installations (Shaw, The Exploration and Excavation of the Kommos Site, ch. 2; Earliest Harbour Installations on Aegean Foreshores)."),
+            G("The passage names the Cydonians and Iardanus along with Gortyn and Phaistos. The western Cretan and south-central references are not a sequence of stops."),
+            S("Shaw traces the proposal of the Cape Nisos cliff, south and west of Kommos, to Taramelli's 1899 work: a specific scholarly localization of the fleet wreck."),
+          ],
+          limits: "An approximate candidate for the wreck setting. The excavations identify the harbour landscape; the fleet wreck is a literary association.",
         },
       ],
     },
     {
       id: "aigyptos",
       name: "“Aigyptos”, a day's sail from Pharos",
-      summary: "What does Homer measure the day's sail from: the nearby coast, the river, or nothing measurable at all?",
-      passages: [],
+      summary:
+        "The island is described as a whole day's sail from Aigyptos with a following wind. What does Homer measure it from: the nearby coast, the river, or nothing measurable at all? This question explains an expression in Book 4; the return to the river for the sacrifices is a separate event with its own stop.",
+      passages: [
+        {
+          text: "Now there is an island in the surging sea in front of Egypt, and men call it Pharos, distant as far as a hollow ship runs in a whole day when the shrill wind blows fair behind her. Therein is a harbor with good anchorage, whence men launch the shapely ships into the sea, when they have drawn supplies of black water.",
+          cite: `Menelaus to Telemachus, Odyssey 4.354–359, ${MURRAY}`,
+        },
+      ],
       candidates: [
         {
           id: "canopus",
-          label: "Canopic mouth of the Nile",
-          modern: "Canopus (Abu Qir), Egypt",
+          label: "Canopic branch of the Nile",
+          modern: "Abu Qir, Egypt (modern reference point)",
           coords: [31.3, 30.08],
           kind: "conjectural",
-          proposer: "Historical-geographical reading (Aigyptos as the Nile)",
+          proposer: "Historical-geographical reading (Aigyptos as the Nile); Hamilton and Falconer's note on Strabo",
           evidence: [
-            G("The modern Pharos and Canopus proxies are 21.2 km apart in a straight line, about 1.9–2.9 hours at an illustrative 4–6 knots."),
+            T("Reading Aigyptos as “the Nile” in 4.355 is an interpretation, represented by Hamilton and Falconer's note (Geography of Strabo, vol. 1, 1854). The “heaven-fed river” itself is explicit only in 4.477 and 4.581."),
+            T("Strabo 17.1.6 gives 150 stadia from the Canopic mouth to Pharos in his own coastal account. Pliny's association of Canopus with a pilot of Menelaus is a later name tradition."),
+            A("Geomorphological work traces a buried distributary and ancient channels (Stanley, Geoarchaeology 2006). The town, the channel and its ancient outlet are separate features."),
+            G("The modern Pharos and Abu Qir points are 21.2 km apart in a straight line, about 1.9–2.9 hours at an illustrative 4–6 knots."),
           ],
-          limits: "Gives a longer distance than the nearby coast but does not explain a whole day's fair-wind sail. A changed shoreline and an uncertain river mouth limit the comparison; the reading needs linguistic and geomorphological support.",
+          limits: "A modern point for sensitivity testing. It does not recover a full day's sail or locate the outlet used in the story; the comparison depends on the endpoints and the reconstructed shoreline.",
         },
         {
           id: "literary",
-          label: "Poetic distance",
+          label: "Mainland, changed coast and poetic distance",
           coords: null,
           kind: "unlocated",
           proposer: "Strabo 1.2.30–31",
-          evidence: [T("Strabo discusses the apparent discrepancy and allows for poetic exaggeration.")],
-          limits: "Leaves the distance unmapped: a valid outcome that records uncertainty rather than a coordinate.",
+          evidence: [T("Strabo combines a discussion of Nile silting with Homer's exaggeration: in his reasoning, the poet could enlarge an older separation to heighten the fiction.")],
+          limits: "The nearby coast is a qualitative comparison and the poetic distance an unmapped reading. Neither supplies a plotted voyage or identifies a river branch.",
+        },
+      ],
+    },
+    {
+      id: "orestes",
+      name: "Mycenae: the same day as Orestes' feast",
+      summary:
+        "Nestor says Menelaus arrives with treasure on the day Orestes holds a funeral feast after killing Aegisthus. This links the two returns in time. The later Epitome makes the Argolid stop explicit and follows it with Menelaus's arrival in Sparta.",
+      passages: [
+        {
+          text: "Now when he had slain him, he made a funeral feast for the Argives over his hateful mother and the craven Aegisthus; and on the self-same day there came to him Menelaus, good at the war-cry, bringing much treasure, even all the burden that his ships could bear.",
+          cite: `Nestor to Telemachus, Odyssey 3.308–312, ${MURRAY}`,
+        },
+      ],
+      candidates: [
+        {
+          id: "mycenae",
+          label: "Mycenae",
+          modern: "Mykines, Argolid (inland citadel)",
+          coords: [37.731, 22.756],
+          kind: "conjectural",
+          proposer: "Pseudo-Apollodorus, Epitome 6.29; implied by Odyssey 3.303–312",
+          evidence: [
+            T("Odyssey 3.303–312 associates the same-day arrival with Orestes' action after Aegisthus's reign in Mycenae."),
+            T("Epitome 6.29 explicitly sends Menelaus to Mycenae, where he finds Orestes, and then to Sparta."),
+            A("The Mycenaean citadel is inland (UNESCO, Archaeological Sites of Mycenae and Tiryns), so the pin marks a city and is kept out of harbour routing."),
+          ],
+          limits: "A later-source stop and a synchronism. It does not identify where the ships disembarked or the onward route to Sparta.",
+        },
+      ],
+    },
+    {
+      id: "wanderings",
+      name: "The eighth year and the wider wanderings",
+      summary:
+        "Menelaus says that he brought his wealth home in the eighth year after wide wandering. He lists Cyprus, Phoenicia, Egypt, the Ethiopians, Sidonians, Erembi and Libya, and singles out Libya for the fertility of its flocks. The list is unordered; “in the eighth year” is the total elapsed chronology and cannot be allocated to a single leg.",
+      passages: [
+        {
+          text: "For of a truth after many woes and wide wanderings I brought my wealth home in my ships and came in the eighth year. Over Cyprus and Phoenicia I wandered, and Egypt, and I came to the Ethiopians and the Sidonians and the Erembi, and to Libya, where the lambs are horned from their birth. For there the ewes bear their young thrice within the full course of the year; there neither master nor shepherd has any lack of cheese or of meat or of sweet milk, but the flocks ever yield milk to the milking the year through.",
+          cite: `Menelaus to Telemachus, Odyssey 4.81–89, ${MURRAY}`,
+        },
+      ],
+      candidates: [
+        {
+          id: "cyprus",
+          label: "Cyprus",
+          modern: "Cyprus (representative island point)",
+          coords: [35.0, 33.2],
+          kind: "named",
+          proposer: "Named in Odyssey 4.83",
+          evidence: [T("Cyprus opens Menelaus's list of wanderings.")],
+          limits: "An island-scale card. The list gives no order of visits, harbour or duration.",
+        },
+        {
+          id: "sidon",
+          label: "Phoenicia and Sidon",
+          modern: "Saida, Lebanon (representative point)",
+          coords: [33.563, 35.37],
+          kind: "named",
+          proposer: "Named in Odyssey 4.83–84",
+          evidence: [T("Phoenicia and the Sidonians are listed separately in the passage; the two overlap geographically and share one card.")],
+          limits: "A regional reference at the city of Sidon. No landing or sequence is given.",
+        },
+        {
+          id: "libya",
+          label: "Libya",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Named in Odyssey 4.85",
+          evidence: [T("Menelaus singles out Libya for flocks that bear young three times a year.")],
+          limits: "Ancient Libya covers a broader geography than the modern state, so no point is placed.",
+        },
+        {
+          id: "ethiopians-erembi",
+          label: "The Ethiopians and the Erembi",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Named in Odyssey 4.84; ancient speculation in Strabo 1.2.34",
+          evidence: [T("Both peoples appear in the list without any geographical detail. Strabo 1.2.34 records ancient attempts to identify the Erembi.")],
+          limits: "Left unresolved and unpinned.",
+        },
+        {
+          id: "helen-in-egypt",
+          label: "Helen in Egypt and the phantom",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Euripides, Helen; Pseudo-Apollodorus, Epitome 6.29",
+          evidence: [L("A later tradition keeps the real Helen in Egypt while a phantom goes to Troy; Menelaus recovers her there on his way home.")],
+          limits: "A later-source note. It belongs to the reception of the Egyptian episode, not to the Homeric route.",
         },
       ],
     },
@@ -1232,27 +1617,29 @@ export const menelaus: Hero = {
       id: "egyptian",
       name: "Hypothesis 1: The Egyptian branch",
       proposer: "Nestor's account, Odyssey 3.276–302",
-      description: "Follows the distinction in Nestor's account: Menelaus's five ships are carried towards Egypt, while the Cretan wreck concerns other ships. The lines join model points for comparison.",
+      description:
+        "Follows the distinction in Nestor's account: Menelaus's five ships are carried towards Egypt, while the Cretan wreck concerns other ships. The initial Egyptian landfall is unnamed. Distances are the project's model totals between the Tenedos, Sounion, Malea and Pharos control points; the return to the Nile and to Lacedaemon is listed without a measured line.",
       metrics: [{ label: "Tenedos → Sounion → Malea", value: "465.3 km" }, { label: "Malea → Pharos", value: "867.8 km" }],
       stops: [
-        { stage: "tenedos", candidate: "bozcaada" },
-        { stage: "sounion", candidate: "sounion", via: TO_SOUNION, leg: "inferred" },
-        { stage: "malea", candidate: "malea", via: [[36.9, 23.65]] },
+        ...menelausOpening,
+        { stage: "egypt", candidate: "egypt-region" },
         { stage: "pharos", candidate: "pharos", via: [...WEST_OF_CRETE, [34.7, 24.0]] },
+        ...menelausEnding,
       ],
     },
     {
       id: "cretan",
       name: "Hypothesis 2: A Cretan episode",
       proposer: "Pseudo-Apollodorus, Epitome 6.29",
-      description: "Combines Homer's Malea with an arbitrary point off southern Crete and Pharos, to illustrate the later version in which Menelaus himself reaches Crete.",
+      description:
+        "Combines Homer's Malea with an arbitrary point off southern Crete and Pharos, to illustrate the later version in which Menelaus himself reaches Crete. The chart's Malea and Pharos come from joining accounts; the same Homeric ending is listed without a measured line.",
       metrics: [{ label: "Malea → Crete → Pharos", value: "880.4 km" }],
       stops: [
-        { stage: "tenedos", candidate: "bozcaada" },
-        { stage: "sounion", candidate: "sounion", via: TO_SOUNION, leg: "inferred" },
-        { stage: "malea", candidate: "malea", via: [[36.9, 23.65]] },
+        ...menelausOpening,
         { stage: "crete", candidate: "south-crete", via: [...WEST_OF_CRETE, [34.75, 23.9]] },
+        { stage: "egypt", candidate: "egypt-region" },
         { stage: "pharos", candidate: "pharos" },
+        ...menelausEnding,
       ],
     },
   ],
@@ -1267,60 +1654,133 @@ export const ajax: Hero = {
   stages: [
     {
       id: "start",
-      name: "Departure",
-      summary: "Neither the route from Troy nor a return port is specified.",
-      passages: [],
-      candidates: [tenedos(true)],
+      name: "Departure from the Troad",
+      summary:
+        "After Troy falls, the Greek force splits over when to sail. Nestor describes the early company making offerings at Tenedos. Ajax is not named in this episode; Proteus later includes him among those who die on the homeward voyage.",
+      passages: [
+        {
+          note: "Nestor recalls a divided fleet; Ajax is not named",
+          text: "Half, indeed, of the host held back and remained there with Agamemnon, son of Atreus, shepherd of the host, but half of us embarked and rowed away; and swiftly the ships sailed, for a god made smooth the cavernous sea. But when we came to Tenedos, we offered sacrifice to the gods, being eager to reach our homes, howbeit Zeus did not yet purpose our return, stubborn god, who roused evil strife again a second time.",
+          cite: `Nestor to Telemachus, Odyssey 3.155–161, ${MURRAY}`,
+        },
+      ],
+      candidates: [
+        {
+          ...tenedos(true),
+          evidence: [
+            G("The island sits off the Troad. The point (39.83° N, 26.05° E) is a fixed western departure control for comparing the two model spans."),
+            T("In Odyssey 3.153–164 Nestor is speaking about his own company. Epitome 6.5–6 places Agamemnon's group at Tenedos before the Tenos storm and then relates Ajax's death; for that later account Tenedos is useful group context."),
+          ],
+          limits: "Ajax's particular ship, berth and departure time are unspecified. The distance model uses the Tenedos control without claiming him as an individual visitor.",
+        },
+        {
+          ...troy(),
+          proposer: "Standard identification; city and departure region",
+          evidence: [A("Hisarlık is the multi-period site of Troy, with Late Bronze Age levels (UNESCO, Archaeological Site of Troy).")],
+          limits: "Marks the departure region. Neither the harbour nor Ajax's course from it is given.",
+        },
+      ],
     },
     {
       id: "gyrae",
-      name: "The Gyraean rocks",
-      summary: "Poseidon drives Ajax onto the Gyraean rocks, splits the rock after his boast and drowns him (Odyssey 4.499–511). Later accounts set a storm at the Kapherides or near Tenos, without identifying those places with Homer's Gyrae.",
-      passages: [],
+      name: "Where were the Gyraean rocks?",
+      summary:
+        "Proteus tells Menelaus that Poseidon first drives Ajax onto the rocks of Gyrae and saves him from the sea. Ajax boasts that he survived against the gods' will. Poseidon then splits the rock with his trident; the section holding Ajax falls into the sea and he drowns. Athena's hatred is mentioned without an explanation here. In later accounts the outrage against Cassandra during the sack helps explain it (Proclus's summary of the Iliou Persis; Epitome 5.22; Philostratus, On Heroes 31.4–6; Pausanias 10.26.3 and 10.31.1), each framed differently.",
+      passages: [
+        {
+          text: "Aias truly was lost amid his long-oared ships. Upon the great rocks of Gyrae Poseidon at first drove him, but saved him from the sea; and he would have escaped his doom, hated of Athena though he was, had he not uttered a boastful word in great blindness of heart. He declared that it was in spite of the gods that he had escaped the great gulf of the sea; and Poseidon heard his boastful speech, and straightway took his trident in his mighty hands, and smote the rock of Gyrae and clove it in sunder. And one part abode in its place, but the sundered part fell into the sea, even that on which Aias sat at the first when his heart was greatly blinded, and it bore him down into the boundless surging deep. So there he perished, when he had drunk the salt water.",
+          cite: `Proteus, as retold by Menelaus, Odyssey 4.499–511, ${MURRAY}`,
+        },
+        {
+          note: "Later witness: surviving summary of the Nostoi",
+          text: "The storm at the rocks called Capherides is then described, with the end of Locrian Aias.",
+          cite: "Proclus, summary of the Returns, trans. H. G. Evelyn-White (1914)",
+        },
+        {
+          note: "Later witness: the fleet leaves Tenedos",
+          text: "The others put out to sea and were caught in a storm off Tenos. Athena had asked Zeus to send a storm against the Greeks. Many ships sank.",
+          cite: "Pseudo-Apollodorus, Epitome 6.5, translation from the project supplement",
+        },
+      ],
       candidates: [
         {
           id: "caphareus",
           label: "Cape Caphareus",
-          modern: "Southeast Euboea (regional proxy)",
+          modern: "Kafireas, southeast Euboea (regional proxy)",
           coords: [38.16, 24.6],
           kind: "proxy",
-          proposer: "C. M. Bowra, as reported by later scholarship",
+          proposer: "C. M. Bowra (1940); Proclus; Quintus Smyrnaeus",
           evidence: [
-            T("In Proclus's summary of the lost Nostoi, a storm at the Kapherides is associated with Ajax's death."),
-            G("Model corridor from the Tenedos proxy: 228.8 km."),
+            T("Proclus's summary joins the Kapherides storm and Ajax's death in the same narrative sequence."),
+            S("Bowra reads Archilochus's Akra Gyreon at Euboea (“Signs of Storm”, Classical Review 54, 1940, pp. 127–129)."),
+            T("In Posthomerica 14.548–589, Gyrae and Caphareus occur within Quintus's expanded death scene: later evidence for the association."),
+            G("The exposed headland is the northern of the two mapped options. The pin and the 228.8 km span from the Tenedos point are project controls."),
           ],
-          limits: "The summary does not say the Kapherides are Homer's Gyrae; the case combines witnesses that may preserve different traditions. A regional proxy, not an identified rock.",
+          limits: "Proclus names the storm's rocks Kapherides; Quintus places both names in the same setting. Neither gives an identifiable individual rock. Epitome 6.7 separately relates the disaster of other ships at the Capharean rocks after Nauplius lights a beacon.",
         },
         {
           id: "tenos",
-          label: "Tenos",
-          modern: "Tinos, Cyclades (island proxy)",
+          label: "Tenos, south coast",
+          modern: "Tinos, Cyclades (town-area proxy)",
           coords: [37.54, 25.16],
           kind: "proxy",
-          proposer: "F. H. Sandbach, as reported by later discussions",
+          proposer: "F. H. Sandbach (1942, pp. 63–65), cited through Milićević Bradač",
           evidence: [
-            S("A place-name argument from Hesychius's Gyras on Tenos, with inscriptional evidence."),
-            T("The Epitome (6.5–7) describes a storm near Tenos, death at an unnamed rock and burial on Mykonos."),
-            G("Model corridor from the Tenedos proxy: 282.2 km."),
+            S("Sandbach proposes the southern headland of Tenos for Archilochus's Akra Gyreon. The Kyknias (Tsiknias) peak and its storm clouds inform his argument."),
+            S("The name Gyras and the Gyraieis in the island's toponymic and epigraphic discussion support a name association (Realencyclopädie VII.2, cols. 2100–2101)."),
+            T("The Epitome's Tenos storm (6.5), unnamed rock and Mykonos burial (6.6) supply three distinct data points."),
+            G("The pin at 37.54° N, 25.16° E represents the town area, not the proposed headland. Model span from the Tenedos point: 282.2 km."),
           ],
-          limits: "A name on land, offshore rocks and a storm location are not automatically the same place. The town coordinate only represents the island area.",
+          limits: "The physical and the name arguments rest on different sources. The 282.2 km span and its 53.4 km difference from the Euboea model do not identify the rocks or imply a sailing duration.",
+        },
+        {
+          id: "andros-tenos",
+          label: "Andros–Tenos waters",
+          modern: "Between southern Andros and northern Tinos",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Philostratus, On Heroes 31.5–7",
+          evidence: [
+            L("Philostratus has Protesilaus give an account of Ajax's conduct, flight, death and the Locrians' commemorative ritual. In this account Ajax escapes aboard a small boat during a storm."),
+            T("On Heroes 31.5–7 connects the passage towards Tenos and Andros with the Gyrian rock, and assigns a different sequence and motive to the escape than the other sources."),
+          ],
+          limits: "An explicit alternative from an ancient author, distinct from Sandbach's headland argument. The direction and the named islands leave the rock and the voyage geometry open, so no point is placed.",
+        },
+        {
+          id: "mykonos-delos-waters",
+          label: "Mykonos–Delos vicinity",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Scholia and later commentary, surveyed by Milićević Bradač (pp. 199–200, notes 25–28)",
+          evidence: [S("The comments on Odyssey 4.500–501, Eustathius on Odyssey 1507 and Hesychius give a wider Cycladic field for ancient localizations around Delos and Mykonos.")],
+          limits: "A low-confidence commentary note. The death and storm traditions are kept separate from the places where the body is said to have washed ashore or been buried.",
         },
         {
           id: "unlocated",
           label: "Gyrae remains unlocated",
           coords: null,
           kind: "unlocated",
-          proposer: "Symbolic or allusive reading",
-          evidence: [S("Retains Homer's place-name without assigning a coordinate, cautioning against assuming every poetic place can be located.")],
-          limits: "A valid outcome for the project: absence of coordinates records uncertainty rather than a failed map.",
+          proposer: "J. Strauss Clay (1982, pp. 201–204); M. Milićević Bradač, “A Storm on the Gyraean Rocks”",
+          evidence: [
+            S("Strauss Clay and Milićević Bradač discuss poetic or symbolic readings of the storm and rocks. Milićević Bradač connects the story to the dangers known by Cycladic sailors and to a mythic threshold."),
+            T("Odyssey 4.499–511 names Gyrae and leaves its position open."),
+          ],
+          limits: "A valid outcome even for a straightforward reading of the Odyssey: a named rock, a later identification and an observed wreck site have different evidential status.",
         },
       ],
     },
     {
       id: "mykonos",
-      name: "Burial tradition",
-      summary: "A later account has Ajax buried on Mykonos.",
-      passages: [],
+      name: "Burial traditions: Mykonos and Delos",
+      summary:
+        "The Epitome says Ajax's body washes ashore and Thetis buries him on Mykonos. Other ancient commentary gives Delos. Homer's story ends with his drowning and gives no destination for his body.",
+      passages: [
+        {
+          note: "Later witness: Thetis and the body",
+          text: "Poseidon struck the rock with his trident and split it. Ajax fell into the sea and died. When his body was cast ashore, Thetis buried him on Mykonos.",
+          cite: "Pseudo-Apollodorus, Epitome 6.6, translation from the project supplement",
+        },
+      ],
       candidates: [
         {
           id: "mykonos",
@@ -1328,27 +1788,70 @@ export const ajax: Hero = {
           modern: "Mykonos, Cyclades",
           coords: [37.445, 25.33],
           kind: "conjectural",
-          proposer: "Pseudo-Apollodorus, Epitome 6.6",
-          evidence: [L("The Epitome reports burial on Mykonos after the storm near Tenos.")],
-          limits: "Concerns burial in a later account, not the location of his drowning or a drift trajectory.",
+          proposer: "Pseudo-Apollodorus, Epitome 6.6; pseudo-Aristotelian Peplos epitaph",
+          evidence: [L("The Epitome tradition and the pseudo-Aristotelian Peplos epitaph give Mykonos as the place of burial.")],
+          limits: "Evidence of a literary burial association. The sources provide no archaeological grave identification, and no drift route is known.",
+        },
+        {
+          id: "delos",
+          label: "Delos",
+          modern: "Delos, Cyclades (island-level marker)",
+          coords: [37.396, 25.268],
+          kind: "conjectural",
+          proposer: "Scholion on Iliad 13.66 (cited by Frazer); Lycophron, Alexandra 373–407",
+          evidence: [T("The Iliad scholion and Lycophron preserve a Delian strand. Frazer notes the restrictions on deaths and burials in historical Delos, which is context for the variant.")],
+          limits: "An island-level literary marker. The association does not establish a grave, a death site or a drift path.",
+        },
+        {
+          id: "locrian-rite",
+          label: "The Locrians' funeral ship",
+          coords: null,
+          kind: "unlocated",
+          proposer: "Philostratus, On Heroes 31.7–11",
+          evidence: [L("Philostratus describes the Locrians' rites for Ajax with a ship.")],
+          limits: "A commemorative tradition with no burial coordinate.",
         },
       ],
     },
     {
       id: "opous",
-      name: "Locrian home region",
-      summary: "The Iliad lists Locrian communities under Ajax (2.527–535) but names no return port.",
-      passages: [],
+      name: "East Locris: Ajax's homeland",
+      summary:
+        "The Catalogue identifies Ajax as the son of Oileus, distinguishes him from Ajax of Salamis, and gives him forty ships drawn from communities across East Locris. These are the places his followers come from when they go to Troy; his death at sea precludes a return to them.",
+      passages: [
+        {
+          text: "And the Locrians had as leader the swift son of Oïleus, Aias the less, in no wise as great as Telamonian Aias, but far less. Small of stature was he, with corselet of linen, but with the spear he far excelled the whole host of Hellenes and Achaeans. These were they that dwelt in Cynus and Opus and Calliarus and Bessa and Scarphe and lovely Augeiae and Tarphe and Thronium about the streams of Boagrius. With Aias followed forty black ships of the Locrians that dwell over against sacred Euboea.",
+          cite: "Catalogue of Ships, Iliad 2.527–535, trans. A. T. Murray (1924)",
+        },
+      ],
       candidates: [
         {
           id: "opous",
           label: "Opous",
-          modern: "East Locris",
+          modern: "Atalanti, East Locris (representative inland point)",
           coords: [38.65, 23.0],
           kind: "proxy",
-          proposer: "Project reference point",
-          evidence: [T("A representative community of the Locrian contingent in the Catalogue of Ships.")],
-          limits: "A home-region reference, not a harbour reached by Ajax.",
+          proposer: "Project reference point for the homeland",
+          evidence: [
+            T("Opus is listed among the Locrian communities in the Catalogue of Ships."),
+            A("The gazetteer associates Classical and Roman finds at Atalanti with Opous (ToposText)."),
+            L("An Opuntian stater depicts Ajax son of Oileus (Fitzwilliam Museum CM.MC.5434-R): evidence for regional commemoration."),
+          ],
+          limits: "A home-region reference. The Homeric death precludes a return to this point in this voyage.",
+        },
+        {
+          id: "kynos",
+          label: "Kynos",
+          modern: "Livanates, East Locris coast",
+          coords: [38.722, 23.063],
+          kind: "named",
+          proposer: "Named in Iliad 2.531; traditional outport of Opous",
+          evidence: [
+            T("Cynus opens the Catalogue's list of Locrian communities."),
+            A("The gazetteer describes separate remains near coastal Kynos (ToposText)."),
+            G("Kynos is the traditional outport and a separate Catalogue community from Opous."),
+          ],
+          limits: "A coastal reference within the homeland. The event at sea has no destination harbour.",
         },
       ],
     },
@@ -1357,8 +1860,9 @@ export const ajax: Hero = {
     {
       id: "euboea",
       name: "Hypothesis 1: Southeast Euboea",
-      proposer: "Bowra; Proclus's Nostoi summary",
-      description: "Caphareus offers a geographical setting for a return narrative involving Ajax, by way of the Kapherides storm.",
+      proposer: "Bowra; Proclus's Nostoi summary; Quintus Smyrnaeus",
+      description:
+        "Proclus places the Kapherides storm beside the death of Ajax, Bowra links Archilochus's storm landmark with Euboea, and Quintus later sets Gyrae in the Caphareus setting. The line is a model corridor between control points, not Ajax's course.",
       metrics: [{ label: "Model corridor", value: "228.8 km" }],
       stops: [
         { stage: "start", candidate: "bozcaada" },
@@ -1368,8 +1872,9 @@ export const ajax: Hero = {
     {
       id: "tenos",
       name: "Hypothesis 2: The Tenos area",
-      proposer: "Sandbach; Epitome 6.5–7",
-      description: "Toponymy plus a separate storm tradition. The 53.4 km difference from Hypothesis 1 depends on the model and cannot locate Gyrae.",
+      proposer: "Sandbach; Epitome 6.5–6",
+      description:
+        "Sandbach proposes the southern headland of Tenos; the Epitome reports a storm near Tenos and Ajax dying at an unnamed rock. The 53.4 km difference from Hypothesis 1 compares model controls and cannot locate Gyrae.",
       metrics: [{ label: "Model corridor", value: "282.2 km" }],
       stops: [
         { stage: "start", candidate: "bozcaada" },
@@ -1379,8 +1884,9 @@ export const ajax: Hero = {
     {
       id: "unlocated",
       name: "Hypothesis 3: Gyrae remains unlocated",
-      proposer: "Symbolic reading",
-      description: "No line is drawn: the start, exact destination, path and duration of the voyage are unknown.",
+      proposer: "Strauss Clay; Milićević Bradač",
+      description:
+        "The named event stays in the narrative and the map has no corridor. Literary readings and insufficient geographic evidence independently support keeping the rock unlocated.",
       stops: [
         { stage: "start", candidate: "bozcaada" },
         { stage: "gyrae", candidate: "unlocated" },

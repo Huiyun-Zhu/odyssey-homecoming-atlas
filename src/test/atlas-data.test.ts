@@ -92,4 +92,32 @@ describe("atlas data", () => {
     expect(diomedes.stages.find((s) => s.id === "daunia")!.passages[0]!.cite).toContain("Virgil, Aeneid 11.245–247");
     expect(diomedes.stages.filter((s) => ["adriatic-traditions", "later-alternatives"].includes(s.id))).toHaveLength(2);
   });
+
+  it("ends both Menelaus routes at Lacedaemon without drawing a line for the unspecified crossing from Egypt", () => {
+    const m = heroes.find((h) => h.id === "menelaus")!;
+    expect(m.routes).toHaveLength(2);
+    const sparta = m.stages.find((s) => s.id === "lacedaemon")!.candidates.find((c) => c.id === "sparta")!;
+    const pharos = m.stages.find((s) => s.id === "pharos")!.candidates[0]!;
+    for (const r of m.routes) {
+      expect(r.stops.slice(-3).map((s) => s.stage)).toEqual(["pharos", "nile", "lacedaemon"]);
+      const { segments } = resolveRoute(m, r);
+      expect(segments.at(-1)!.coords.at(-1)).toEqual(pharos.coords);
+      expect(segments.some((s) => s.coords.some((c) => c === sparta.coords))).toBe(false);
+      for (const stop of r.stops) expect(m.stages.find((s) => s.id === stop.stage)!.passages.length, stop.stage).toBeGreaterThan(0);
+    }
+    expect(m.routes[0]!.stops.some((s) => s.stage === "crete")).toBe(false);
+    expect(m.stages.find((s) => s.id === "crete-wreck")!.candidates[0]!.id).toBe("kommos");
+  });
+
+  it("keeps Ajax's three options and six entries, with the added Gyrae and burial variants off the sailing lines", () => {
+    const ajax = heroes.find((h) => h.id === "ajax")!;
+    expect(ajax.routes).toHaveLength(3);
+    expect(ajax.routes.reduce((n, r) => n + r.stops.length, 0)).toBe(6);
+    const gyrae = ajax.stages.find((s) => s.id === "gyrae")!;
+    expect(gyrae.passages[0]!.cite).toContain("Odyssey 4.499–511");
+    for (const id of ["andros-tenos", "mykonos-delos-waters", "unlocated"]) expect(gyrae.candidates.find((c) => c.id === id)!.coords).toBeNull();
+    expect(ajax.stages.find((s) => s.id === "mykonos")!.candidates.map((c) => c.id)).toEqual(["mykonos", "delos", "locrian-rite"]);
+    expect(ajax.stages.find((s) => s.id === "opous")!.candidates.some((c) => c.id === "kynos")).toBe(true);
+    for (const r of ajax.routes) expect(r.stops.some((s) => ["mykonos", "opous"].includes(s.stage))).toBe(false);
+  });
 });

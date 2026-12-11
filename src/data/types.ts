@@ -45,6 +45,8 @@ export interface RouteStop {
   via?: LatLng[];
   /** Style of the leg arriving at this stop; defaults to attested when both ends are named places. */
   leg?: LegStyle;
+  /** The text gives the arrival but no course: no line is drawn to this stop. */
+  noLeg?: boolean;
   /** Overland crossing made after this stop; the next leg starts from here. */
   overlandTo?: LatLng;
 }
