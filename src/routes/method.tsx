@@ -15,32 +15,32 @@ export const Route = createFileRoute("/method")({
   component: Method,
 });
 
-// Only include bibliographic details recorded in the project's source material.
-const sources: { author: string; year?: string; title: string; detail?: string }[] = [
-  { author: "Homer", title: "Iliad", detail: "A. T. Murray, translator. Book 2, Catalogue of Ships." },
-  { author: "Homer", title: "Odyssey", detail: "A. T. Murray, translator. Return narratives and geographical passages cited in the atlas." },
-  { author: "Strabo", title: "Geography" },
-  { author: "Thucydides", title: "History of the Peloponnesian War" },
-  { author: "Herodotus", title: "Histories", detail: "Including 7.168.2–4 on the Corcyraeans and the Etesian winds." },
-  { author: "Pausanias", title: "Description of Greece" },
-  { author: "Pindar", title: "Pythian 11" },
-  { author: "Pseudo-Apollodorus", title: "Epitome", detail: "Including 6.5–6 and 6.29." },
-  { author: "Velleius Paterculus", title: "Roman History" },
-  { author: "Aeschylus", title: "Agamemnon" },
-  { author: "Philostratus", title: "On Heroes", detail: "31.4–11: Ajax and the Locrian commemorative tradition." },
-  { author: "Lycophron", title: "Alexandra", detail: "373–407: the Delian tradition associated with Ajax." },
-  { author: "Bérard, V.", year: "1903", title: "Les Phéniciens et l’Odyssée" },
-  { author: "Bérard, V.", year: "1902", title: "Les Origines de l’Odyssée", detail: "Part I, Calypso." },
-  { author: "Wolf, A.", year: "2009", title: "Homers Reise", detail: "The atlas uses the reconstruction as reported in M. Kirschbaum’s review, pp. 232–236." },
-  { author: "West, M. L.", year: "2016", title: "Odysseus re-routed", detail: "pp. 13–23." },
-  { author: "Butler, S.", title: "The Authoress of the Odyssey", detail: "Especially chapters IX–X." },
-  { author: "Dörpfeld, W.", year: "1927", title: "Alt-Ithaka" },
-  { author: "Nagy, G.", title: "A poetics of sisterly affect", detail: "Especially §§51–67, 87 and 95–109." },
-  { author: "Nilsson, M. P.", title: "The Mycenaean Origin of Greek Mythology", detail: "pp. 71–72: the proposed repair of Agamemnon’s return passage." },
-  { author: "Hope Simpson, R.", title: "Mycenaean Greece and Homeric Tradition" },
-  { author: "Hope Simpson, R.", title: "The Catalogue of the Ships in the Iliad" },
-  { author: "Tartaron et al.", year: "2011", title: "Study of Kalamianos and the Saronic harbours", detail: "Descriptive label; the atlas cites p. 628. See the report bibliography for the full article reference." },
-  { author: "Pylos Regional Archaeological Project", title: "Archaeological survey and research", detail: "Project materials used for the Pylos region." },
+// APA 7 references supplied in Nostoi_APA7_References.docx, in document order.
+const sources = [
+  <><i>{"Aeschylus. (1926). "}</i><i>{"Agamemnon"}</i><i>{" (H. W. Smyth, Trans.). William Heinemann; G. P. Putnam’s Sons. (Original work published 458 B.C.E.)"}</i></>,
+  <><i>{"Bérard, V. (1902). Les origines de l’Odyssée. I. Kalypso [The origins of the Odyssey. I. Calypso]. "}</i><i>{"Revue des Deux Mondes, 9"}</i><i>{"(2), 327–356. "}</i><a href={"https://fr.wikisource.org/wiki/Les_Origines_de_l’Odyssée/01"} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{"https://fr.wikisource.org/wiki/Les_Origines_de_l’Odyssée/01"}</a></>,
+  <><i>{"Bérard, V. (1903). "}</i><i>{"Les Phéniciens et l’Odyssée"}</i><i>{" [The Phoenicians and the Odyssey] (Vol. 2). Armand Colin."}</i></>,
+  <><i>{"Butler, S. (1922). "}</i><i>{"The authoress of the Odyssey: Where and when she wrote, who she was, the use she made of the Iliad, and how the poem grew under her hands"}</i><i>{". E. P. Dutton & Company. "}</i><a href={"https://www.gutenberg.org/ebooks/49324"} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{"https://www.gutenberg.org/ebooks/49324"}</a><i>{" (Original work published 1897)"}</i></>,
+  <><i>{"Dörpfeld, W. (1927). "}</i><i>{"Alt-Ithaka: Ein Beitrag zur Homer-Frage. Studien und Ausgrabungen auf der Insel Leukas-Ithaka"}</i><i>{" [Ancient Ithaca: A contribution to the Homeric question. Studies and excavations on the island of Leukas-Ithaca] (P. Goessler, Ed., Vol. 2). Verlag Richard Uhde. "}</i><a href={"https://doi.org/10.11588/diglit.5423"} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{"https://doi.org/10.11588/diglit.5423"}</a></>,
+  <><i>{"Herodotus. (1922). "}</i><i>{"The histories"}</i><i>{" (A. D. Godley, Trans., Vol. 3). William Heinemann; G. P. Putnam’s Sons. (Original work published ca. 425 B.C.E.)"}</i></>,
+  <><i>{"Homer. (1919). "}</i><i>{"The Odyssey"}</i><i>{" (A. T. Murray, Trans., Vols. 1–2). William Heinemann; G. P. Putnam’s Sons. (Original work published ca. 8th–7th century B.C.E.)"}</i></>,
+  <><i>{"Homer. (1924). "}</i><i>{"The Iliad"}</i><i>{" (A. T. Murray, Trans., Vol. 1). William Heinemann; G. P. Putnam’s Sons. (Original work published ca. 8th–7th century B.C.E.)"}</i></>,
+  <><i>{"Hope Simpson, R. (2018). "}</i><i>{"Mycenaean Greece and Homeric tradition"}</i><i>{". Queen’s University. "}</i><a href={"https://ecampusontario.pressbooks.pub/mycenaeangreeceandhomerictradition/"} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{"https://ecampusontario.pressbooks.pub/mycenaeangreeceandhomerictradition/"}</a></>,
+  <><i>{"Kirschbaum, M. (2009). [Review of the book "}</i><i>{"Homers Reise: Auf den Spuren des Odysseus"}</i><i>{", by A. Wolf]. "}</i><i>{"Journal für Kunstgeschichte, 13"}</i><i>{"(4), 231–237. "}</i><a href={"https://journals.ub.uni-heidelberg.de/index.php/jfk/article/view/33198/26883"} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{"https://journals.ub.uni-heidelberg.de/index.php/jfk/article/view/33198/26883"}</a></>,
+  <><i>{"Lycophron. (1921). "}</i><i>{"Alexandra"}</i><i>{" (A. W. Mair, Trans.). William Heinemann; G. P. Putnam’s Sons. (Original work published ca. 3rd–2nd century B.C.E.)"}</i></>,
+  <><i>{"Nagy, G. (2015, September 8). "}</i><i>{"A poetics of sisterly affect in the Brothers Song and in other songs of Sappho"}</i><i>{". Center for Hellenic Studies, Harvard University. "}</i><a href={"https://nrs.harvard.edu/urn-3:hlnc.essay:NagyG.A_Poetics_of_Sisterly_Affect.2015"} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{"https://nrs.harvard.edu/urn-3:hlnc.essay:NagyG.A_Poetics_of_Sisterly_Affect.2015"}</a></>,
+  <><i>{"Nilsson, M. P. (1932). "}</i><i>{"The Mycenaean origin of Greek mythology"}</i><i>{". University of California Press."}</i></>,
+  <><i>{"Pausanias. (1918–1935). "}</i><i>{"Description of Greece"}</i><i>{" (W. H. S. Jones & H. A. Ormerod, Trans., Vols. 1–4). William Heinemann; G. P. Putnam’s Sons. (Original work published ca. 2nd century C.E.)"}</i></>,
+  <><i>{"Philostratus. (2003). "}</i><i>{"On heroes"}</i><i>{" (J. K. B. Maclean & E. B. Aitken, Trans.). Society of Biblical Literature. (Original work published ca. 3rd century C.E.)"}</i></>,
+  <><i>{"Pindar. (1874). "}</i><i>{"The extant odes of Pindar"}</i><i>{" (E. Myers, Trans.). Macmillan. (Original work published ca. 5th century B.C.E.)"}</i></>,
+  <><i>{"Pseudo-Apollodorus. (1921). "}</i><i>{"The library"}</i><i>{" (J. G. Frazer, Trans., Vol. 2). William Heinemann; G. P. Putnam’s Sons. (Original work published ca. 2nd century C.E.)"}</i></>,
+  <><i>{"Pylos Regional Archaeological Project. (n.d.). "}</i><i>{"The Pylos Regional Archaeological Project: Internet edition"}</i><i>{". University of Cincinnati. "}</i><a href={"https://classics.uc.edu/prap/"} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{"https://classics.uc.edu/prap/"}</a></>,
+  <><i>{"Strabo. (1854–1857). "}</i><i>{"The geography of Strabo"}</i><i>{" (H. C. Hamilton & W. Falconer, Trans., Vols. 1–3). Henry G. Bohn. (Original work published ca. 23 C.E.)"}</i></>,
+  <><i>{"Tartaron, T. F., Pullen, D. J., Dunn, R. K., Tzortzopoulou-Gregory, L., Dill, A., & Boyce, J. I. (2011). The Saronic Harbors Archaeological Research Project (SHARP): Investigations at Mycenaean Kalamianos, 2007–2009. "}</i><i>{"Hesperia: The Journal of the American School of Classical Studies at Athens, 80"}</i><i>{"(4), 559–634. "}</i><a href={"https://doi.org/10.2972/hesperia.80.4.0559"} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{"https://doi.org/10.2972/hesperia.80.4.0559"}</a></>,
+  <><i>{"Thucydides. (1874). "}</i><i>{"The history of the Peloponnesian War"}</i><i>{" (R. Crawley, Trans.). Longmans, Green, and Co. (Original work published ca. 400 B.C.E.)"}</i></>,
+  <><i>{"Velleius Paterculus. (1924). "}</i><i>{"Compendium of Roman history"}</i><i>{" (F. W. Shipley, Trans.). William Heinemann; G. P. Putnam’s Sons. (Original work published 30 C.E.)"}</i></>,
+  <><i>{"West, M. L. (2016). Odysseus re-routed. "}</i><i>{"Eikasmós, 27"}</i><i>{", 11–23. "}</i><a href={"https://www2.classics.unibo.it/eikasmos/eik_pdf/2016/West_16.pdf"} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{"https://www2.classics.unibo.it/eikasmos/eik_pdf/2016/West_16.pdf"}</a></>,
+  <><i>{"Zangger, E., Timpson, M. E., Yazvenko, S. B., Kuhnke, F., & Knauss, J. (1997). The Pylos Regional Archaeological Project, part II: Landscape evolution and site preservation. "}</i><i>{"Hesperia: The Journal of the American School of Classical Studies at Athens, 66"}</i><i>{"(4), 549–641. "}</i><a href={"https://doi.org/10.2307/148467"} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{"https://doi.org/10.2307/148467"}</a></>,
 ];
 
 function Method() {
@@ -77,14 +77,12 @@ function Method() {
           <section>
             <h2 className="text-2xl font-semibold">Principal sources</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Numbered bibliography in author–title format, with dates and passage references where recorded. Numbers identify entries in this list, not footnotes in the atlas. Complete edition and publication details are in the report bibliography.
+              APA 7 references, numbered for ease of browsing. Numbers identify entries in this list, not footnotes or endnotes in the atlas.
             </p>
-            <ol aria-label="Principal sources" className="mt-5 list-decimal space-y-4 pl-7 leading-relaxed marker:font-semibold marker:text-muted-foreground">
-              {sources.map((source) => (
-                <li key={`${source.author}-${source.title}`} className="pl-2">
-                  <span className="font-medium">{source.author}.</span>{source.year ? ` (${source.year}).` : ""}{" "}
-                  <cite className="italic">{source.title}</cite>.
-                  {source.detail && <span className="mt-1 block text-sm text-muted-foreground">{source.detail}</span>}
+            <ol aria-label="Principal sources" className="mt-5 list-decimal space-y-5 pl-7 leading-relaxed [overflow-wrap:anywhere] marker:font-semibold marker:text-muted-foreground">
+              {sources.map((source, index) => (
+                <li key={index} className="pl-2">
+                  {source}
                 </li>
               ))}
             </ol>
