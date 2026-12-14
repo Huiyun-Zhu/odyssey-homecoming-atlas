@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Legend } from "@/components/atlas/meta";
+import { KindGlyph, Legend } from "@/components/atlas/meta";
 
 export const Route = createFileRoute("/method")({
   head: () => ({
@@ -7,7 +7,7 @@ export const Route = createFileRoute("/method")({
       { title: "Method & sources — Nostoi Atlas" },
       { name: "description", content: "How the Nostoi Atlas chooses places, builds routes and separates what the text names from what scholars infer." },
       { property: "og:title", content: "Method & sources — Nostoi Atlas" },
-      { property: "og:description", content: "How the atlas chooses places, builds routes and marks the limits of its evidence." },
+      { property: "og:description", content: "The atlas methodology, map legend and numbered principal sources." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -15,31 +15,32 @@ export const Route = createFileRoute("/method")({
   component: Method,
 });
 
-const sections: { title: string; body: string }[] = [
-  {
-    title: "One dataset, two outputs",
-    body: "The atlas and the written report draw on the same mapping work: for each hero, the places, coordinates, passages, hypotheses and evidence. The atlas lets readers explore and compare. The report explains how places were chosen, how routes were built, how distances and sailing times compare, and where the conclusions stop.",
-  },
-  {
-    title: "Narrative stops and candidate locations",
-    body: "Each stop in a hero's story is one narrative node. When scholars place the same stop on different islands, the candidates hang under that node, so they can be switched or compared without changing the story. A scholar who reconstructs a whole voyage appears as a selectable route. A study that discusses a single site appears only as a candidate under its stop.",
-  },
-  {
-    title: "What the lines mean",
-    body: "Markers locate places. Lines reconstruct movement between them and are drawing aids: they follow open water roughly and are not measured tracks. A solid line joins two places the text names. A dashed line is inferred. A dotted line is an overland link, such as the road from a harbour to an inland citadel.",
-  },
-  {
-    title: "Distances and sailing times",
-    body: "Distances quoted in the atlas come from the report. Some are great-circle distances between mapped points; others are lengths on a 0.025° sea grid built from modern land polygons. Speeds are conditional on assumed hours under way. The models leave out wind, currents and Late Bronze Age shoreline change.",
-  },
-  {
-    title: "Gazetteers and coordinates",
-    body: "Places are identified with the Pleiades and ToposText gazetteers where records exist. Coordinates shown in the atlas are approximate working values and some points are explicit proxies, for example a town standing for an island area. A place without coordinates is kept without a map point: that records uncertainty rather than a failed map. The same holds for regional readings, literary parallels and research notes, which appear as cards under their stop but carry no pin.",
-  },
-  {
-    title: "Limits",
-    body: "The Odyssey took shape centuries after the period in which its stories are set. A local cult, an altar or a harbour that fits a description shows how a story became rooted in a place, or that a landing was practicable. It does not show that a voyage happened there. Every candidate in the atlas therefore states how far its evidence goes.",
-  },
+// Only include bibliographic details recorded in the project's source material.
+const sources: { author: string; year?: string; title: string; detail?: string }[] = [
+  { author: "Homer", title: "Iliad", detail: "A. T. Murray, translator. Book 2, Catalogue of Ships." },
+  { author: "Homer", title: "Odyssey", detail: "A. T. Murray, translator. Return narratives and geographical passages cited in the atlas." },
+  { author: "Strabo", title: "Geography" },
+  { author: "Thucydides", title: "History of the Peloponnesian War" },
+  { author: "Herodotus", title: "Histories", detail: "Including 7.168.2–4 on the Corcyraeans and the Etesian winds." },
+  { author: "Pausanias", title: "Description of Greece" },
+  { author: "Pindar", title: "Pythian 11" },
+  { author: "Pseudo-Apollodorus", title: "Epitome", detail: "Including 6.5–6 and 6.29." },
+  { author: "Velleius Paterculus", title: "Roman History" },
+  { author: "Aeschylus", title: "Agamemnon" },
+  { author: "Philostratus", title: "On Heroes", detail: "31.4–11: Ajax and the Locrian commemorative tradition." },
+  { author: "Lycophron", title: "Alexandra", detail: "373–407: the Delian tradition associated with Ajax." },
+  { author: "Bérard, V.", year: "1903", title: "Les Phéniciens et l’Odyssée" },
+  { author: "Bérard, V.", year: "1902", title: "Les Origines de l’Odyssée", detail: "Part I, Calypso." },
+  { author: "Wolf, A.", year: "2009", title: "Homers Reise", detail: "The atlas uses the reconstruction as reported in M. Kirschbaum’s review, pp. 232–236." },
+  { author: "West, M. L.", year: "2016", title: "Odysseus re-routed", detail: "pp. 13–23." },
+  { author: "Butler, S.", title: "The Authoress of the Odyssey", detail: "Especially chapters IX–X." },
+  { author: "Dörpfeld, W.", year: "1927", title: "Alt-Ithaka" },
+  { author: "Nagy, G.", title: "A poetics of sisterly affect", detail: "Especially §§51–67, 87 and 95–109." },
+  { author: "Nilsson, M. P.", title: "The Mycenaean Origin of Greek Mythology", detail: "pp. 71–72: the proposed repair of Agamemnon’s return passage." },
+  { author: "Hope Simpson, R.", title: "Mycenaean Greece and Homeric Tradition" },
+  { author: "Hope Simpson, R.", title: "The Catalogue of the Ships in the Iliad" },
+  { author: "Tartaron et al.", year: "2011", title: "Study of Kalamianos and the Saronic harbours", detail: "Descriptive label; the atlas cites p. 628. See the report bibliography for the full article reference." },
+  { author: "Pylos Regional Archaeological Project", title: "Archaeological survey and research", detail: "Project materials used for the Pylos region." },
 ];
 
 function Method() {
@@ -53,38 +54,41 @@ function Method() {
       </header>
       <main className="mx-auto max-w-3xl px-5 py-10">
         <h1 className="text-4xl font-semibold">Method &amp; sources</h1>
-        <p className="mt-3 text-muted-foreground">How to read the map, and what it can and cannot show.</p>
+        <p className="mt-3 text-muted-foreground">Methodology, map symbols and principal sources.</p>
         <div className="mt-8 space-y-8">
-          {sections.map((s) => (
-            <section key={s.title}>
-              <h2 className="text-2xl font-semibold">{s.title}</h2>
-              <p className="mt-2 leading-relaxed">{s.body}</p>
-            </section>
-          ))}
+          <section>
+            <h2 className="text-2xl font-semibold">Methodology</h2>
+            <p className="mt-2 leading-relaxed">Starting with the Catalogue of Ships in Book II of the Iliad, we identify each hero’s homeland and trace the stages of his return from Troy through the ancient sources. We then examine competing geographical interpretations proposed by ancient and modern scholars, drawing on geographical features, cultural practices and archaeological evidence to assess the plausibility of each proposed location. For each reconstruction, we estimate sailing distances between successive stops using great-circle calculations and compare them with the travel times recorded in the texts to evaluate the feasibility of the proposed routes.</p>
+          </section>
           <section>
             <h2 className="text-2xl font-semibold">Legend</h2>
             <div className="mt-3 max-w-xs"><Legend /></div>
-          </section>
-          <section>
-            <h2 className="text-2xl font-semibold">Report chapter structure</h2>
-            <ol className="mt-2 list-decimal space-y-1 pl-5 leading-relaxed">
-              <li>The text and an overview of the return</li>
-              <li>Known places</li>
-              <li>Candidate locations and evidence</li>
-              <li>Route and distance comparison</li>
-              <li>Conclusion and limits</li>
-            </ol>
+            <div className="hero-menelaus mt-4 rounded-md border border-border bg-card p-4 text-sm">
+              <p className="font-semibold">Additional map and sidebar symbols</p>
+              <ul className="mt-3 space-y-3">
+                <li className="flex items-center gap-3"><KindGlyph kind="unlocated" /><span>No map point — an unlocated place, regional reading or research note.</span></li>
+                <li className="flex items-center gap-3"><span aria-hidden="true" className="flex size-5 shrink-0 items-center justify-center rounded-full bg-(--hc) text-[11px] font-semibold text-primary-foreground">1</span><span>Numbered marker — the stop’s order on the selected route.</span></li>
+                <li className="flex items-center gap-3"><span aria-hidden="true" className="size-4 shrink-0 rounded-full border-2 border-(--hc) outline-3 outline-offset-2 outline-(--hc)"></span><span>Highlighted marker — the currently selected candidate.</span></li>
+                <li>Smaller markers show alternative candidates or related places outside the selected route; their shape still indicates the place type.</li>
+                <li>Marker and line colours identify the hero, matching the hero selector on the atlas.</li>
+              </ul>
+            </div>
           </section>
           <section>
             <h2 className="text-2xl font-semibold">Principal sources</h2>
-            <p className="mt-2 leading-relaxed">
-              Homer, Iliad and Odyssey, trans. A. T. Murray; Strabo, Geography; Thucydides; Herodotus; Pausanias; Pindar,
-              Pythian 11; Pseudo-Apollodorus, Epitome; Victor Bérard, Les Phéniciens et l'Odyssée (1903); Armin Wolf,
-              Homers Reise (2009), via M. Kirschbaum's review; M. L. West, “Odysseus re-routed”; Samuel Butler, The
-              Authoress of the Odyssey; W. Dörpfeld, Alt-Ithaka; Gregory Nagy, “A poetics of sisterly affect”; Velleius Paterculus; Aeschylus, Agamemnon; Martin P. Nilsson; Richard Hope Simpson, Mycenaean Greece and Homeric Tradition;
-              Tartaron et al. on Kalamianos; Pylos Regional Archaeological Project. Full references are in the report
-              bibliography. Base map © OpenStreetMap contributors.
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Numbered bibliography in author–title format, with dates and passage references where recorded. Numbers identify entries in this list, not footnotes in the atlas. Complete edition and publication details are in the report bibliography.
             </p>
+            <ol aria-label="Principal sources" className="mt-5 list-decimal space-y-4 pl-7 leading-relaxed marker:font-semibold marker:text-muted-foreground">
+              {sources.map((source) => (
+                <li key={`${source.author}-${source.title}`} className="pl-2">
+                  <span className="font-medium">{source.author}.</span>{source.year ? ` (${source.year}).` : ""}{" "}
+                  <cite className="italic">{source.title}</cite>.
+                  {source.detail && <span className="mt-1 block text-sm text-muted-foreground">{source.detail}</span>}
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">Gazetteers: Pleiades and ToposText. Base map © OpenStreetMap contributors.</p>
           </section>
         </div>
         <p className="mt-10">
