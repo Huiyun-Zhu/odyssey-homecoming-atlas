@@ -48,7 +48,10 @@ describe("atlas data", () => {
 
   it("draws no line to an unlocated place", () => {
     const ajax = heroes.find((h) => h.id === "ajax")!;
-    const r = ajax.routes.find((x) => x.id === "unlocated")!;
+    const r = {
+      id: "unlocated-test", name: "Unlocated test", proposer: "Test", description: "",
+      stops: [{ stage: "start", candidate: "bozcaada" }, { stage: "gyrae", candidate: "unlocated" }],
+    };
     expect(resolveRoute(ajax, r).segments).toHaveLength(0);
   });
 
@@ -109,10 +112,10 @@ describe("atlas data", () => {
     expect(m.stages.find((s) => s.id === "crete-wreck")!.candidates[0]!.id).toBe("kommos");
   });
 
-  it("keeps Ajax's three options and six entries, with the added Gyrae and burial variants off the sailing lines", () => {
+  it("keeps Ajax's first two hypotheses only, with the added Gyrae and burial variants off the sailing lines", () => {
     const ajax = heroes.find((h) => h.id === "ajax")!;
-    expect(ajax.routes).toHaveLength(3);
-    expect(ajax.routes.reduce((n, r) => n + r.stops.length, 0)).toBe(6);
+    expect(ajax.routes.map((r) => r.id)).toEqual(["euboea", "tenos"]);
+    expect(ajax.routes.reduce((n, r) => n + r.stops.length, 0)).toBe(4);
     const gyrae = ajax.stages.find((s) => s.id === "gyrae")!;
     expect(gyrae.passages[0]!.cite).toContain("Odyssey 4.499–511");
     for (const id of ["andros-tenos", "mykonos-delos-waters", "unlocated"]) expect(gyrae.candidates.find((c) => c.id === id)!.coords).toBeNull();

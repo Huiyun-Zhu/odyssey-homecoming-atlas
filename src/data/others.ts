@@ -1881,16 +1881,5 @@ export const ajax: Hero = {
         { stage: "gyrae", candidate: "tenos", via: [[39.6, 25.75], [38.6, 24.95], [38.05, 24.66], [37.7, 24.8]] },
       ],
     },
-    {
-      id: "unlocated",
-      name: "Hypothesis 3: Gyrae remains unlocated",
-      proposer: "Strauss Clay; Milićević Bradač",
-      description:
-        "The named event stays in the narrative and the map has no corridor. Literary readings and insufficient geographic evidence independently support keeping the rock unlocated.",
-      stops: [
-        { stage: "start", candidate: "bozcaada" },
-        { stage: "gyrae", candidate: "unlocated" },
-      ],
-    },
   ],
 };
